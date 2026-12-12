@@ -1,14 +1,6 @@
 
 # SCARA Robot Simulator
 
-## CSC4702 - Robotic System Development
-
-**Assignment 1: Forward and Inverse Kinematics**
-
-Universiti Putra Malaysia (UPM)  
-Semester I 2026/2027  
-Submission Deadline: 1 January 2027
-
 ## Project Overview
 
 This project implements a 2D SCARA robotic arm simulator
