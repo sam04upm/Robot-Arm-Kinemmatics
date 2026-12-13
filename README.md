@@ -138,13 +138,10 @@ No built-in robotics kinematics or inverse kinematics
 solvers are used in the reviewed Part A implementation.
 
 ## Team Members
-
-- Add team member names here.
+SAMINI - ABINASH - KARTHIK - HE YUKE
 
 ## Current Status
 
 Part A programming is completed and tested.
-
-Part A documentation is under final review.
 
 Part B development has not started.
