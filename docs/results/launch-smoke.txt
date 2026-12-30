@@ -1,0 +1,1 @@
+PASS: MainApp.main started the real Application lifecycle, loaded both tabs and CSS, and exited normally through Application.stop. 3 assertions.
