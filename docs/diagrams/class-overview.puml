@@ -1,0 +1,98 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam classBackgroundColor #F1F7FB
+skinparam classBorderColor #31506B
+skinparam ArrowColor #31506B
+skinparam packageStyle rectangle
+hide empty members
+
+title SCARA Kinematics Studio - relationships overview
+package "com.robotics.app" {
+class "MainApp" as MainApp {
+}
+}
+package "com.robotics.ga" {
+class "Chromosome" as Chromosome <<record>> {
+}
+class "GAConfig" as GAConfig <<record>> {
+}
+class "GAResult" as GAResult <<record>> {
+}
+enum "GAResult.Status" as GAResult_Status {
+}
+class "GenerationResult" as GenerationResult <<record>> {
+}
+class "GeneticAlgorithm" as GeneticAlgorithm <<final>> {
+}
+class "GeneticAlgorithm.Candidate" as GeneticAlgorithm_Candidate <<private record>> {
+}
+}
+package "com.robotics.kinematics" {
+class "MatrixUtils" as MatrixUtils {
+}
+class "RobotArm2D" as RobotArm2D {
+}
+}
+package "com.robotics.service" {
+class "IKRunRequest" as IKRunRequest <<record>> {
+}
+class "IKSolverTask" as IKSolverTask <<final>> {
+}
+class "InverseKinematicsRunner" as InverseKinematicsRunner <<final>> {
+}
+}
+package "com.robotics.ui" {
+class "ArmVisualizer" as ArmVisualizer {
+}
+class "InverseKinematicsPane" as InverseKinematicsPane <<final>> {
+}
+}
+package "com.robotics.util" {
+class "IKCsvExporter" as IKCsvExporter <<final>> {
+}
+}
+abstract class "javafx.application.Application" as FxApplication <<external>>
+FxApplication <|-- MainApp
+class "javafx.scene.canvas.Canvas" as FxCanvas <<external>>
+FxCanvas <|-- ArmVisualizer
+class "javafx.scene.layout.BorderPane" as FxBorderPane <<external>>
+FxBorderPane <|-- InverseKinematicsPane
+abstract class "javafx.concurrent.Task<GAResult>" as FxTask <<external>>
+FxTask <|-- IKSolverTask
+interface "java.lang.AutoCloseable" as AutoCloseable <<external>>
+AutoCloseable <|.. InverseKinematicsPane
+GeneticAlgorithm --> "1" GAConfig
+GeneticAlgorithm ..> RobotArm2D
+GeneticAlgorithm ..> GeneticAlgorithm_Candidate
+GeneticAlgorithm_Candidate --> "1" Chromosome
+GAResult --> "1..*" GenerationResult
+GAResult --> "1" GAResult_Status
+RobotArm2D ..> MatrixUtils
+IKRunRequest --> "1" GAConfig
+MainApp *-- "1" RobotArm2D
+MainApp *-- "1" ArmVisualizer
+MainApp *-- "1" InverseKinematicsPane
+InverseKinematicsPane *-- "1" RobotArm2D
+InverseKinematicsPane *-- "1" ArmVisualizer
+InverseKinematicsPane --> "0..1" IKSolverTask
+InverseKinematicsPane --> "0..1" GAResult
+InverseKinematicsPane --> "0..1" IKRunRequest
+InverseKinematicsPane --> "1" IKRunRequest
+InverseKinematicsPane --> "0..*" GenerationResult
+InverseKinematicsPane ..> IKCsvExporter
+IKSolverTask --> "1" IKRunRequest
+IKSolverTask --> "0..*" GenerationResult
+IKSolverTask ..> GeneticAlgorithm
+InverseKinematicsRunner ..> GeneticAlgorithm
+legend bottom
+Relationship overview: members, labels and some local dependencies omitted.
+See classes.puml for source declarations and detailed relationships.
+Multiplicity 1 describes initialized application state; optional state is 0..1.
+Plain associations do not assert exclusive ownership of immutable shared values.
+endlegend
+@enduml

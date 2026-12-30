@@ -19,7 +19,7 @@ try {
     foreach ($jar in $fxJars) {
         if (-not (Test-Path -LiteralPath $jar)) { throw "JavaFX runtime not found: $jar" }
     }
-    & java --module-path ($fxJars -join ';') --add-modules javafx.controls -cp target/classes com.robotics.MainApp
+    & java --module-path ($fxJars -join ';') --add-modules javafx.controls -cp target/classes com.robotics.app.MainApp
     if ($LASTEXITCODE -ne 0) { throw "Application exited with code $LASTEXITCODE." }
 } finally {
     Pop-Location

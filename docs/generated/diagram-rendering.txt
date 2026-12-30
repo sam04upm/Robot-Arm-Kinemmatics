@@ -1,0 +1,20 @@
+﻿PlantUML version 1.2025.10 (Wed Nov 05 01:20:49 GMT+08:00 2025)
+(GPL source distribution)
+Java Runtime: Java(TM) SE Runtime Environment
+JVM: Java HotSpot(TM) 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: MY
+ 
+PLANTUML_LIMIT_SIZE: 4096
+
+Dot version: dot - graphviz version 2.44.1 (20200629.0846)
+Installation seems OK. File generation OK
+SVG render exit code: 0
+class-overview.svg: 62482 bytes
+classes.svg: 133817 bytes
+core-classes.svg: 55179 bytes
+ga-flow.svg: 40375 bytes
+system-architecture.svg: 19039 bytes
+test-classes.svg: 67201 bytes
+ui-classes.svg: 92070 bytes

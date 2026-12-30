@@ -1,0 +1,7 @@
+﻿case,exit_code,expected_exit_code
+target1,0,0
+target2,0,0
+target3,0,0
+unreachable,2,2
+invalid,2,2
+interactive,0,0

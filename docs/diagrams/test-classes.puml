@@ -1,0 +1,231 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam classBackgroundColor #F1F7FB
+skinparam classBorderColor #31506B
+skinparam ArrowColor #31506B
+skinparam packageStyle rectangle
+hide empty members
+
+title Executable test/support classes - source declarations
+package "com.robotics.ga" {
+class "GeneticAlgorithmChecks" as GeneticAlgorithmChecks <<final>> {
+  - {static} assertions : int
+  - GeneticAlgorithmChecks()
+  + {static} main(String[]) : void
+  - {static} testPartARegression() : void
+  - {static} testConfigurationAndNormalization() : void
+  - {static} testOperators() : void
+  - {static} testInputValidation() : void
+  - {static} testTerminationAndHistory() : void
+  - {static} testRequiredTargets() : void
+  - {static} testAdditionalTargetsAndSeeds() : void
+  - {static} solveAndCheck(double, double, double, double, long) : GAResult
+  - {static} validateHistory(GAResult, double, double, double, double) : void
+  - {static} configuration(int, double, double, double, long) : GAConfig
+  - {static} check(boolean, String) : void
+  - {static} expect(Class<? extends Throwable>, Runnable) : void
+}
+class "GeneticAlgorithmDemo" as GeneticAlgorithmDemo <<final>> {
+  - output : Path {final}
+  - generations : List<List<?>> {final}
+  - checks : List<List<?>> {final}
+  - runs : List<Run> {final}
+  - timestamp : String {final}
+  - transcript : PrintWriter
+  - assertions : int
+  - failures : int
+  - GeneticAlgorithmDemo(Path)
+  + {static} main(String[]) : void throws IOException
+  - execute() : void throws IOException
+  - runOriginalChecks() : void throws IOException
+  - capture(String, String, Check) : void throws IOException
+  - runInputChecks() : void
+  - runScenario(Scenario, long) : void
+  - assertHistory(GAResult, GAConfig, double, double, double, double) : void
+  - check(String, Check) : boolean
+  - require(boolean, String) : void
+  - expectInvalid(Check) : void throws Exception
+  - assertMatrix(double[][], double[][]) : void
+  - writeArtifacts() : void throws IOException
+  - writeReport() : void throws IOException
+  - group(String) : List<Run>
+  - {static} min(double[]) : double
+  - {static} max(double[]) : double
+  - {static} mean(double[]) : double
+  - csv(String, List<String>, List<? extends List<?>>) : void throws IOException
+  - {static} quotedCsvRow(List<?>) : String
+  - {static} plainCsvRow(List<?>) : String
+  - log(String, Object...) : void
+}
+interface "GeneticAlgorithmDemo.Check" as GeneticAlgorithmDemo_Check <<private>> {
+  + run() : void throws Exception
+}
+enum "GeneticAlgorithmDemo.Expected" as GeneticAlgorithmDemo_Expected <<private>> {
+  + CONVERGED
+  + REJECTED
+  + MAX_GENERATIONS
+}
+class "GeneticAlgorithmDemo.Run" as GeneticAlgorithmDemo_Run <<private record>> {
+  - scenario : Scenario {final}
+  - seed : long {final}
+  - result : GAResult {final}
+  - status : String {final}
+  - verifiedX : double {final}
+  - verifiedY : double {final}
+  - verifiedError : double {final}
+  - passed : boolean {final}
+  - message : String {final}
+  ~ successful() : boolean
+  + scenario() : Scenario <<implicit>>
+  + seed() : long <<implicit>>
+  + result() : GAResult <<implicit>>
+  + status() : String <<implicit>>
+  + verifiedX() : double <<implicit>>
+  + verifiedY() : double <<implicit>>
+  + verifiedError() : double <<implicit>>
+  + passed() : boolean <<implicit>>
+  + message() : String <<implicit>>
+  - Run(Scenario, long, GAResult, String, double, double, double, boolean, String) <<implicit>>
+}
+class "GeneticAlgorithmDemo.Scenario" as GeneticAlgorithmDemo_Scenario <<private record>> {
+  - name : String {final}
+  - a1 : double {final}
+  - a2 : double {final}
+  - x : double {final}
+  - y : double {final}
+  - config : GAConfig {final}
+  - expected : Expected {final}
+  + name() : String <<implicit>>
+  + a1() : double <<implicit>>
+  + a2() : double <<implicit>>
+  + x() : double <<implicit>>
+  + y() : double <<implicit>>
+  + config() : GAConfig <<implicit>>
+  + expected() : Expected <<implicit>>
+  - Scenario(String, double, double, double, double, GAConfig, Expected) <<implicit>>
+}
+}
+package "com.robotics.kinematics" {
+class "TestMatrix" as TestMatrix {
+  + {static} main(String[]) : void
+  + TestMatrix() <<implicit>>
+}
+class "TestRobot" as TestRobot {
+  + {static} main(String[]) : void
+  + TestRobot() <<implicit>>
+}
+}
+package "com.robotics.service" {
+class "AssignmentAuditChecks" as AssignmentAuditChecks <<final>> {
+  - output : Path {final}
+  - checks : List<String> {final}
+  - trials : List<Trial> {final}
+  - assertions : int
+  - failures : int
+  - generations : BufferedWriter
+  - runs : BufferedWriter
+  - AssignmentAuditChecks(Path)
+  + {static} main(String[]) : void throws Exception
+  - execute() : void throws Exception
+  - matrices() : void
+  - forwardOracle() : void
+  - verifyForward(double, double, double, double) : void
+  - workspaceAgreement() : void
+  - concurrentSolves() : void throws Exception
+  - csvCancellation() : void throws Exception
+  - runTrial(String, int, long, double, double, double, double) : void throws Exception
+  - check(String, Check) : boolean
+  - near(double, double) : void
+  - require(boolean, String) : void
+  - {static} csv(Object...) : String
+}
+interface "AssignmentAuditChecks.Check" as AssignmentAuditChecks_Check <<private>> {
+  + run() : void throws Exception
+}
+class "AssignmentAuditChecks.Trial" as AssignmentAuditChecks_Trial <<private record>> {
+  - target : int {final}
+  - seed : long {final}
+  - error : double {final}
+  - generation : int {final}
+  - passed : boolean {final}
+  + target() : int <<implicit>>
+  + seed() : long <<implicit>>
+  + error() : double <<implicit>>
+  + generation() : int <<implicit>>
+  + passed() : boolean <<implicit>>
+  - Trial(int, long, double, int, boolean) <<implicit>>
+}
+}
+package "com.robotics.ui" {
+class "InverseKinematicsUiChecks" as InverseKinematicsUiChecks <<final>> {
+  - {static} outcomes : List<String> {final}
+  - {static} layouts : List<String> {final}
+  - {static} snapshots : List<String> {final}
+  - {static} assertions : int
+  - {static} failures : int
+  - {static} app : MainApp
+  - {static} stage : Stage
+  - {static} pane : InverseKinematicsPane
+  - {static} output : Path
+  + {static} main(String[]) : void throws Exception
+  - {static} checkApplicationLaunch() : void throws Exception
+  - {static} testPartA() : void throws Exception
+  - {static} testConvergence() : void throws Exception
+  - {static} testPlayback() : void throws Exception
+  - {static} testSortedHistory() : void throws Exception
+  - {static} testExport() : void throws Exception
+  - {static} testCancellation() : void throws Exception
+  - {static} testResetRace() : void throws Exception
+  - {static} testValidation() : void throws Exception
+  - {static} testGenerationLimit() : void throws Exception
+  - {static} testRandomSeed() : void throws Exception
+  - {static} testLongHistory() : void throws Exception
+  - {static} testBoundary() : void throws Exception
+  - {static} testCompactLayout() : void throws Exception
+  - {static} workspaceScroll(int) : ScrollPane
+  - {static} testPresets() : void throws Exception
+  - {static} reflected(Object, String) : Object throws Exception
+  - {static} hardSearch() : void
+  - {static} assertDisplayed() : void throws Exception
+  - {static} assertFkPose(double, double) : void throws Exception
+  - {static} appField(String) : Object throws Exception
+  - {static} appInput(String, String) : void throws Exception
+  - {static} input(String, String) : void
+  - {static} button(String) : Button
+  - {static} label(String) : Label
+  - {static} table() : TableView<GenerationResult>
+  - {static} tabs() : TabPane
+  - {static} fkButton(String) : Button
+  - {static} snapshot(String) : void throws Exception
+  - {static} test(String, Check) : void
+  - {static} require(boolean, String) : void
+  - {static} awaitIdle() : void throws Exception
+  - {static} await(Callable<Boolean>) : void throws Exception
+  - {static} fx(Callable<T>) : T throws Exception
+  + InverseKinematicsUiChecks() <<implicit>>
+}
+interface "InverseKinematicsUiChecks.Check" as InverseKinematicsUiChecks_Check <<private>> {
+  + run() : void throws Exception
+}
+}
+GeneticAlgorithmDemo ..> GeneticAlgorithmDemo_Scenario : nested type
+GeneticAlgorithmDemo ..> GeneticAlgorithmDemo_Check : nested type
+InverseKinematicsUiChecks ..> InverseKinematicsUiChecks_Check : nested type
+GeneticAlgorithmDemo ..> GeneticAlgorithmDemo_Expected : nested type
+AssignmentAuditChecks ..> AssignmentAuditChecks_Trial : nested type
+AssignmentAuditChecks ..> AssignmentAuditChecks_Check : nested type
+GeneticAlgorithmDemo ..> GeneticAlgorithmDemo_Run : nested type
+legend bottom
++ public | - private | # protected | ~ package access
+Parameter types shown; full names/signatures are in generated/source-members.csv.
+Record accessors/canonical and default constructors marked implicit where generated.
+Object/Record equality methods, enum utility methods, anonymous classes and inherited members omitted.
+Multiplicity 1 describes initialized application state; optional state is 0..1.
+Plain associations do not assert exclusive ownership of immutable shared values.
+endlegend
+@enduml

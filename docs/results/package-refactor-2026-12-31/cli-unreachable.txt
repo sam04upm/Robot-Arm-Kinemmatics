@@ -1,0 +1,2 @@
+generation,q1_degrees,q2_degrees,end_x,end_y,error
+Target is outside the reachable annular workspace [0.0, 2.0].

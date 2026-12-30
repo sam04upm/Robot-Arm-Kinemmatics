@@ -1,0 +1,397 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam classBackgroundColor #F1F7FB
+skinparam classBorderColor #31506B
+skinparam ArrowColor #31506B
+skinparam packageStyle rectangle
+hide empty members
+
+title SCARA Kinematics Studio - complete production declarations
+package "com.robotics.app" {
+class "MainApp" as MainApp {
+  - robot : RobotArm2D
+  - visualizer : ArmVisualizer
+  - a1Field : TextField
+  - a2Field : TextField
+  - q1Field : TextField
+  - q2Field : TextField
+  - jointResult : Label
+  - endResult : Label
+  - statusLabel : Label
+  - poseMetric : Label
+  - previousA1 : double
+  - previousA2 : double
+  - previousQ1 : double
+  - previousQ2 : double
+  - hasPreviousPose : boolean
+  - isAnimating : boolean
+  - timeline : Timeline
+  - inverseKinematicsPane : InverseKinematicsPane
+  + start(Stage) : void
+  - {static} studioLabel(String, String) : Label
+  - {static} studioInput(String, String) : TextField
+  - {static} studioButton(String, String, String) : Button
+  - {static} studioCard(String) : VBox
+  - {static} studioField(String, TextField) : VBox
+  - {static} studioScroll(javafx.scene.Node) : ScrollPane
+  - motionStatus(String) : void
+  - calculateAndDraw() : void
+  - animateMotion(double, double) : void
+  - reverseMotion() : void
+  - updateResults() : void
+  - resetRobot() : void
+  - showError(String) : void
+  + {static} main(String[]) : void
+  + stop() : void
+  + MainApp() <<implicit>>
+}
+}
+package "com.robotics.ga" {
+class "Chromosome" as Chromosome <<record>> {
+  - q1 : double {final}
+  - q2 : double {final}
+  + Chromosome(double, double)
+  + normalized(double, double) : Chromosome
+  + {static} normalizeAngle(double, double, double) : double
+  + q1() : double <<implicit>>
+  + q2() : double <<implicit>>
+}
+class "GAConfig" as GAConfig <<record>> {
+  - populationSize : int {final}
+  - maxGenerations : int {final}
+  - crossoverRate : double {final}
+  - mutationProbability : double {final}
+  - tournamentSize : int {final}
+  - eliteCount : int {final}
+  - minAngle : double {final}
+  - maxAngle : double {final}
+  - targetError : double {final}
+  - randomSeed : Long {final}
+  - initialMutationMagnitude : double {final}
+  - finalMutationMagnitude : double {final}
+  + GAConfig()
+  + GAConfig(int, int, double, double, int, int, double, double, double, Long)
+  + GAConfig(int, int, double, double, int, int, double, double, double, Long, double, double)
+  + {static} defaults() : GAConfig
+  + withSeed(Long) : GAConfig
+  + withMaxGenerations(int) : GAConfig
+  + mutationMagnitude(int) : double
+  - {static} isProbability(double) : boolean
+  + populationSize() : int <<implicit>>
+  + maxGenerations() : int <<implicit>>
+  + crossoverRate() : double <<implicit>>
+  + mutationProbability() : double <<implicit>>
+  + tournamentSize() : int <<implicit>>
+  + eliteCount() : int <<implicit>>
+  + minAngle() : double <<implicit>>
+  + maxAngle() : double <<implicit>>
+  + targetError() : double <<implicit>>
+  + randomSeed() : Long <<implicit>>
+  + initialMutationMagnitude() : double <<implicit>>
+  + finalMutationMagnitude() : double <<implicit>>
+}
+class "GAResult" as GAResult <<record>> {
+  - history : List<GenerationResult> {final}
+  - status : Status {final}
+  - randomSeed : long {final}
+  + GAResult(List<GenerationResult>, Status, long)
+  + converged() : boolean
+  + best() : GenerationResult
+  + history() : List<GenerationResult> <<implicit>>
+  + status() : Status <<implicit>>
+  + randomSeed() : long <<implicit>>
+}
+enum "GAResult.Status" as GAResult_Status {
+  + CONVERGED
+  + MAX_GENERATIONS
+  + CANCELLED
+}
+class "GenerationResult" as GenerationResult <<record>> {
+  - generation : int {final}
+  - q1 : double {final}
+  - q2 : double {final}
+  - endEffectorX : double {final}
+  - endEffectorY : double {final}
+  - error : double {final}
+  + GenerationResult(int, double, double, double, double, double)
+  + chromosome() : Chromosome
+  + generation() : int <<implicit>>
+  + q1() : double <<implicit>>
+  + q2() : double <<implicit>>
+  + endEffectorX() : double <<implicit>>
+  + endEffectorY() : double <<implicit>>
+  + error() : double <<implicit>>
+}
+class "GeneticAlgorithm" as GeneticAlgorithm <<final>> {
+  - {static} STAGNATION_LIMIT : int {final}
+  - {static} IMMIGRANT_FRACTION : double {final}
+  - {static} BY_ERROR : Comparator<Candidate> {final}
+  - config : GAConfig {final}
+  + GeneticAlgorithm()
+  + GeneticAlgorithm(GAConfig)
+  + config() : GAConfig
+  + solve(RobotArm2D, double, double) : GAResult
+  + solve(double, double, double, double) : GAResult
+  + solve(double, double, double, double, Consumer<GenerationResult>, BooleanSupplier) : GAResult
+  - nextGeneration(List<Candidate>, int, boolean, Random, RobotArm2D, double, double) : List<Candidate>
+  - tournamentSelect(List<Candidate>, Random) : Candidate
+  ~ crossover(Chromosome, Chromosome, Random) : Chromosome
+  ~ mutate(Chromosome, double, Random) : Chromosome
+  - randomChromosome(Random) : Chromosome
+  - evaluate(Chromosome, RobotArm2D, double, double) : Candidate
+  - {static} validateTarget(double, double, double, double) : void
+}
+class "GeneticAlgorithm.Candidate" as GeneticAlgorithm_Candidate <<private record>> {
+  - chromosome : Chromosome {final}
+  - x : double {final}
+  - y : double {final}
+  - error : double {final}
+  + chromosome() : Chromosome <<implicit>>
+  + x() : double <<implicit>>
+  + y() : double <<implicit>>
+  + error() : double <<implicit>>
+  - Candidate(Chromosome, double, double, double) <<implicit>>
+}
+}
+package "com.robotics.kinematics" {
+class "MatrixUtils" as MatrixUtils {
+  + {static} createTransform(double, double) : double[][]
+  + {static} multiply(double[][], double[][]) : double[][]
+  + {static} printMatrix(double[][]) : void
+  + MatrixUtils() <<implicit>>
+}
+class "RobotArm2D" as RobotArm2D {
+  - a1 : double
+  - a2 : double
+  - q1 : double
+  - q2 : double
+  + RobotArm2D(double, double)
+  + setLengths(double, double) : void
+  + setAngles(double, double) : void
+  + getT1() : double[][]
+  + getT2() : double[][]
+  + getFinalTransform() : double[][]
+  + getJointPosition() : double[]
+  + forwardKinematics() : double[]
+  + getA1() : double
+  + getA2() : double
+  + getQ1() : double
+  + getQ2() : double
+}
+}
+package "com.robotics.service" {
+class "IKRunRequest" as IKRunRequest <<record>> {
+  - a1 : double {final}
+  - a2 : double {final}
+  - targetX : double {final}
+  - targetY : double {final}
+  - config : GAConfig {final}
+  + IKRunRequest(double, double, double, double, GAConfig)
+  + reachable() : boolean
+  + a1() : double <<implicit>>
+  + a2() : double <<implicit>>
+  + targetX() : double <<implicit>>
+  + targetY() : double <<implicit>>
+  + config() : GAConfig <<implicit>>
+}
+class "IKSolverTask" as IKSolverTask <<final>> {
+  - request : IKRunRequest {final}
+  - stopRequested : AtomicBoolean {final}
+  - pending : ConcurrentLinkedQueue<GenerationResult> {final}
+  - startedNanos : long
+  - elapsedNanos : long
+  + IKSolverTask(IKRunRequest)
+  # call() : GAResult
+  + requestCancellation() : void
+  + drainGenerations(int) : List<GenerationResult>
+  + discardPending() : void
+  + elapsedNanos() : long
+}
+class "InverseKinematicsRunner" as InverseKinematicsRunner <<final>> {
+  - InverseKinematicsRunner()
+  + {static} main(String[]) : void
+}
+}
+package "com.robotics.ui" {
+class "ArmVisualizer" as ArmVisualizer {
+  - gc : GraphicsContext {final}
+  - {static} BACKGROUND : Color {final}
+  - {static} TEXT : Color {final}
+  - {static} CYAN : Color {final}
+  - {static} AMBER : Color {final}
+  - {static} GREEN : Color {final}
+  - {static} TARGET : Color {final}
+  + ArmVisualizer(double, double)
+  + drawArm(RobotArm2D) : void
+  + drawArm(RobotArm2D, double, double, boolean) : void
+  - render(RobotArm2D, double, double, boolean, boolean) : void
+  - plotLabel(String, double, double, Color) : void
+  - drawJoint(double, double, Color) : void
+  - {static} coordinateLabel(double) : String
+}
+class "InverseKinematicsPane" as InverseKinematicsPane <<final>> {
+  - a1Field : TextField {final}
+  - a2Field : TextField {final}
+  - xField : TextField {final}
+  - yField : TextField {final}
+  - populationField : TextField {final}
+  - generationsField : TextField {final}
+  - crossoverField : TextField {final}
+  - mutationField : TextField {final}
+  - seedField : TextField {final}
+  - inputs : List<TextField> {final}
+  - runButton : Button {final}
+  - cancelButton : Button {final}
+  - resetButton : Button {final}
+  - replayButton : Button {final}
+  - pauseButton : Button {final}
+  - exportButton : Button {final}
+  - statusBadge : Label {final}
+  - statusDetail : Label {final}
+  - poseLabel : Label {final}
+  - rowCount : Label {final}
+  - q1Result : Label {final}
+  - q2Result : Label {final}
+  - xResult : Label {final}
+  - yResult : Label {final}
+  - errorResult : Label {final}
+  - generationResult : Label {final}
+  - timeResult : Label {final}
+  - seedResult : Label {final}
+  - resultStatus : Label {final}
+  - progress : ProgressBar {final}
+  - scrubber : Slider {final}
+  - speed : Slider {final}
+  - visualizer : ArmVisualizer {final}
+  - displayRobot : RobotArm2D {final}
+  - history : ObservableList<GenerationResult> {final}
+  - table : TableView<GenerationResult> {final}
+  - generationAxis : NumberAxis {final}
+  - errorAxis : NumberAxis {final}
+  - chart : LineChart<Number, Number> {final}
+  - errorSeries : XYChart.Series<Number, Number> {final}
+  - thresholdSeries : XYChart.Series<Number, Number> {final}
+  - executor : ExecutorService {final}
+  - playback : Timeline {final}
+  - livePump : AnimationTimer {final}
+  - activeTask : IKSolverTask
+  - exportTask : Task<Path>
+  - currentRequest : IKRunRequest
+  - previewRequest : IKRunRequest
+  - lastResult : GAResult
+  - displayed : GenerationResult
+  - elapsedNanos : long
+  - version : long
+  - busy : boolean
+  - closed : boolean
+  - syncing : boolean
+  - updatingForm : boolean
+  + InverseKinematicsPane()
+  - buildControls() : Node
+  - buildWorkspace() : Node
+  - installTooltips() : void
+  + runGA() : void
+  - isCurrent(IKSolverTask, long) : boolean
+  - collectLiveGenerations() : void
+  - finish(GAResult, long) : void
+  + cancelRun() : void
+  + reset() : void
+  - clearRunData() : void
+  + replay() : void
+  - pauseOrResume() : void
+  - stopPlayback() : void
+  - showGeneration(int) : void
+  - draw() : void
+  - updateMetrics(GenerationResult, long) : void
+  - rebuildChart() : void
+  - updateControls() : void
+  - formEdited(TextField) : void
+  - chooseExport() : void
+  + exportCsv(Path) : void
+  - status(String, String, String) : void
+  + statusMessageProperty() : javafx.beans.property.ReadOnlyStringProperty
+  + getLastResult() : GAResult
+  + getCurrentRequest() : IKRunRequest
+  + getDisplayedGeneration() : GenerationResult
+  + isRunning() : boolean
+  + isExporting() : boolean
+  + close() : void
+  - {static} input(String, String) : TextField
+  - {static} button(String, String, String) : Button
+  - {static} label(String, String) : Label
+  - {static} metric(String, String) : Label
+  - {static} wrapped(String, String) : Label
+  - {static} legendItem(String, String) : HBox
+  - {static} card(String, String) : VBox
+  - {static} field(String, Node) : VBox
+  - {static} twoFields(String, Node, String, Node) : HBox
+  - {static} metricPair(String, Label, String, Label) : HBox
+  - {static} metricLine(String, Label) : HBox
+  - {static} column(String, Function<GenerationResult, Number>, int, double) : TableColumn<GenerationResult, Number>
+  - {static} finite(TextField, String) : double
+  - {static} integer(TextField, String, int, int) : int
+  - {static} probability(TextField, String) : double
+  - {static} fieldError(TextField, String) : IllegalArgumentException
+  - {static} number(double, int) : String
+}
+}
+package "com.robotics.util" {
+class "IKCsvExporter" as IKCsvExporter <<final>> {
+  - IKCsvExporter()
+  + {static} write(Path, IKRunRequest, GAResult, long) : void throws IOException
+}
+}
+abstract class "javafx.application.Application" as FxApplication <<external>>
+FxApplication <|-- MainApp
+class "javafx.scene.canvas.Canvas" as FxCanvas <<external>>
+FxCanvas <|-- ArmVisualizer
+class "javafx.scene.layout.BorderPane" as FxBorderPane <<external>>
+FxBorderPane <|-- InverseKinematicsPane
+abstract class "javafx.concurrent.Task<GAResult>" as FxTask <<external>>
+FxTask <|-- IKSolverTask
+interface "java.lang.AutoCloseable" as AutoCloseable <<external>>
+AutoCloseable <|.. InverseKinematicsPane
+GeneticAlgorithm --> "1" GAConfig : config
+GeneticAlgorithm ..> RobotArm2D : creates local evaluationArm
+GeneticAlgorithm ..> GeneticAlgorithm_Candidate : creates / sorts local populations
+GeneticAlgorithm ..> GAResult : returns
+GeneticAlgorithm_Candidate --> "1" Chromosome : chromosome
+GeneticAlgorithm ..> GenerationResult : creates one per completed generation
+GAResult --> "1..*" GenerationResult : immutable history
+GAResult --> "1" GAResult_Status : status
+GenerationResult ..> Chromosome : chromosome() creates a value
+RobotArm2D ..> MatrixUtils : createTransform / multiply
+IKRunRequest --> "1" GAConfig : config
+MainApp *-- "1" RobotArm2D : robot (FK)
+MainApp *-- "1" ArmVisualizer : visualizer (FK)
+MainApp *-- "1" InverseKinematicsPane : inverseKinematicsPane
+InverseKinematicsPane *-- "1" RobotArm2D : displayRobot (IK)
+InverseKinematicsPane *-- "1" ArmVisualizer : visualizer (IK)
+InverseKinematicsPane --> "0..1" IKSolverTask : activeTask
+InverseKinematicsPane --> "0..1" GAResult : lastResult
+InverseKinematicsPane --> "0..1" IKRunRequest : currentRequest
+InverseKinematicsPane --> "1" IKRunRequest : previewRequest
+InverseKinematicsPane --> "0..*" GenerationResult : history
+InverseKinematicsPane ..> IKCsvExporter : background export task
+IKSolverTask --> "1" IKRunRequest : request
+IKSolverTask --> "0..*" GenerationResult : pending queue
+IKSolverTask ..> GeneticAlgorithm : constructs in call()
+ArmVisualizer ..> RobotArm2D : reads supplied model FK
+IKCsvExporter ..> IKRunRequest : write argument
+IKCsvExporter ..> GAResult : write argument
+InverseKinematicsRunner ..> GeneticAlgorithm : constructs / solve
+InverseKinematicsRunner ..> GAConfig : defaults / withSeed
+legend bottom
++ public | - private | # protected | ~ package access
+Parameter types shown; full names/signatures are in generated/source-members.csv.
+Record accessors/canonical and default constructors marked implicit where generated.
+Object/Record equality methods, enum utility methods, anonymous classes and inherited members omitted.
+Multiplicity 1 describes initialized application state; optional state is 0..1.
+Plain associations do not assert exclusive ownership of immutable shared values.
+endlegend
+@enduml

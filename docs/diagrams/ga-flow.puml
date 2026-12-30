@@ -1,0 +1,76 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title GeneticAlgorithm.solve - actual operator and termination order
+start
+:Validate finite positive lengths and finite sum;
+:Validate finite target and annular workspace
+with 8-ULP boundary tolerance;
+if (Inputs valid?) then (no)
+  :Throw IllegalArgumentException;
+  stop
+else (yes)
+endif
+:Require non-null listener and cancellation supplier;
+:Choose configured seed or report a new random seed;
+:Create per-call Random and RobotArm2D;
+:Uniformly initialize and FK-evaluate population;
+:g = 0, previousBest = infinity,
+stagnantGenerations = 0, empty history;
+repeat
+  :Sort population by increasing Euclidean error;
+  :Append best GenerationResult (g, q1, q2, X, Y, error);
+  :Invoke generation listener on caller thread;
+  if (best.error < config.targetError?) then (yes)
+    :Return GAResult(CONVERGED, history, seed);
+    stop
+  else (no)
+  endif
+  if (Cancellation requested or thread interrupted?) then (yes)
+    :Return GAResult(CANCELLED, history, seed);
+    stop
+  else (no)
+  endif
+  if (g == maxGenerations?) then (yes)
+    :Return GAResult(MAX_GENERATIONS, history, seed);
+    stop
+  else (no)
+  endif
+  if (best.error < previousBest?) then (yes)
+    :stagnantGenerations = 0;
+  else (no)
+    :stagnantGenerations++;
+  endif
+  :previousBest = best.error;
+  :restoreDiversity = stagnantGenerations >= 50;
+  if (restoreDiversity?) then (yes)
+    :Reset stagnation counter;
+  else (no)
+  endif
+  :Copy eliteCount best candidates unchanged into next;
+  if (restoreDiversity?) then (yes)
+    :Count = min(populationSize - eliteCount,
+    max(1, ceil(0.10 * populationSize)));
+    :Add FK-evaluated uniform random immigrants;
+  else (no)
+  endif
+  :sigma = config.mutationMagnitude(g + 1);
+  while (Next population not full?) is (yes)
+    :Select two parents using independent tournaments
+    (with replacement, smallest error wins);
+    if (Uniform random draw < crossoverRate?) then (yes)
+      :Choose each gene independently from either parent;
+    else (no)
+      :Copy first parent's chromosome;
+    endif
+    :Independently mutate each gene with mutationProbability:
+    q = q + nextGaussian() * sigma;
+    :Normalize both genes into [minAngle, maxAngle);
+    :Set local FK robot angles, call forwardKinematics();
+    :error = hypot(FK_X - targetX, FK_Y - targetY);
+    :Add evaluated child to next population;
+  endwhile (no)
+  :population = next, g++;
+repeat while (Next evaluated generation) is (continue)
+@enduml

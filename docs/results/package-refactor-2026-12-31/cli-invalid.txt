@@ -1,0 +1,2 @@
+generation,q1_degrees,q2_degrees,end_x,end_y,error
+Arm lengths and their sum must be finite and positive.

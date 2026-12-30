@@ -1,0 +1,5 @@
+check,status,assertions,message
+"Non-commutative custom matrix multiplication","PASS","9",""
+"FK against independent trigonometry, including unequal links and negative angles","PASS","11187",""
+"UI and engine agree on annular bounds and floating-point tolerance","PASS","24",""
+"One GA instance supports independent concurrent solves","PASS","2",""

@@ -1,0 +1,18 @@
+===== SCARA ROBOT =====
+Arm 1: 1.0
+Arm 2: 1.0
+Angle 1: 30.0
+Angle 2: 60.0
+
+Second Joint (B):
+X = 0.8660
+Y = 0.5000
+
+End-Effector (C):
+X = 0.8660
+Y = 1.5000
+
+Final Transformation:
+    0.0000    -1.0000     0.8660 
+    1.0000     0.0000     1.5000 
+    0.0000     0.0000     1.0000 

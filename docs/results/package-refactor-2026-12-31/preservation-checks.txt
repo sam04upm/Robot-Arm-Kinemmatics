@@ -1,0 +1,144 @@
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/ArmVisualizer.java -> src/main/java/com/robotics/ui/ArmVisualizer.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/Chromosome.java -> src/main/java/com/robotics/ga/Chromosome.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/GAConfig.java -> src/main/java/com/robotics/ga/GAConfig.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/GAResult.java -> src/main/java/com/robotics/ga/GAResult.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/GenerationResult.java -> src/main/java/com/robotics/ga/GenerationResult.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/GeneticAlgorithm.java -> src/main/java/com/robotics/ga/GeneticAlgorithm.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/IKCsvExporter.java -> src/main/java/com/robotics/util/IKCsvExporter.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/IKRunRequest.java -> src/main/java/com/robotics/service/IKRunRequest.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/IKSolverTask.java -> src/main/java/com/robotics/service/IKSolverTask.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/InverseKinematicsPane.java -> src/main/java/com/robotics/ui/InverseKinematicsPane.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/InverseKinematicsRunner.java -> src/main/java/com/robotics/service/InverseKinematicsRunner.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/MainApp.java -> src/main/java/com/robotics/app/MainApp.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/MatrixUtils.java -> src/main/java/com/robotics/kinematics/MatrixUtils.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/RobotArm2D.java -> src/main/java/com/robotics/kinematics/RobotArm2D.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/TestMatrix.java -> src/test/java/com/robotics/kinematics/TestMatrix.java
+PASS: Unchanged Java body/visibility: src/main/java/com/robotics/TestRobot.java -> src/test/java/com/robotics/kinematics/TestRobot.java
+PASS: Unchanged Java body/visibility: src/test/java/com/robotics/AssignmentAuditChecks.java -> src/test/java/com/robotics/service/AssignmentAuditChecks.java
+PASS: Unchanged Java body/visibility: src/test/java/com/robotics/GeneticAlgorithmChecks.java -> src/test/java/com/robotics/ga/GeneticAlgorithmChecks.java
+PASS: Unchanged Java body/visibility: src/test/java/com/robotics/GeneticAlgorithmDemo.java -> src/test/java/com/robotics/ga/GeneticAlgorithmDemo.java
+PASS: Unchanged Java body/visibility: src/test/java/com/robotics/InverseKinematicsUiChecks.java -> src/test/java/com/robotics/ui/InverseKinematicsUiChecks.java
+PASS: Historical evidence preserved: docs/results/checks.csv
+PASS: Historical evidence preserved: docs/results/configuration.csv
+PASS: Historical evidence preserved: docs/results/console-demo.txt
+PASS: Historical evidence preserved: docs/results/fk-workspace.png
+PASS: Historical evidence preserved: docs/results/ga-checks.txt
+PASS: Historical evidence preserved: docs/results/generations.csv
+PASS: Historical evidence preserved: docs/results/ik-workspace.png
+PASS: Historical evidence preserved: docs/results/launch-smoke.txt
+PASS: Historical evidence preserved: docs/results/part-a-testmatrix.txt
+PASS: Historical evidence preserved: docs/results/part-a-testrobot.txt
+PASS: Historical evidence preserved: docs/results/required-summary.csv
+PASS: Historical evidence preserved: docs/results/runs.csv
+PASS: Historical evidence preserved: docs/results/studio-design-review.md
+PASS: Historical evidence preserved: docs/results/studio-fk-1024x768.png
+PASS: Historical evidence preserved: docs/results/studio-fk-1280x720.png
+PASS: Historical evidence preserved: docs/results/studio-fk-1366x768.png
+PASS: Historical evidence preserved: docs/results/studio-fk-1440x900.png
+PASS: Historical evidence preserved: docs/results/studio-ik-1024x768.png
+PASS: Historical evidence preserved: docs/results/studio-ik-1280x720.png
+PASS: Historical evidence preserved: docs/results/studio-ik-1366x768.png
+PASS: Historical evidence preserved: docs/results/studio-ik-1440x900.png
+PASS: Historical evidence preserved: docs/results/test-report.md
+PASS: Historical evidence preserved: docs/results/ui-export.csv
+PASS: Historical evidence preserved: docs/results/ui-layout-results.csv
+PASS: Historical evidence preserved: docs/results/ui-test-report.md
+PASS: Historical evidence preserved: docs/results/audit/assignment-extracted.txt
+PASS: Historical evidence preserved: docs/results/audit/assignment-page-1.png
+PASS: Historical evidence preserved: docs/results/audit/assignment-page-2.png
+PASS: Historical evidence preserved: docs/results/audit/assignment-page-3.png
+PASS: Historical evidence preserved: docs/results/audit/audit-before-fix-checks.csv
+PASS: Historical evidence preserved: docs/results/audit/audit-checks.csv
+PASS: Historical evidence preserved: docs/results/audit/audit-metadata.json
+PASS: Historical evidence preserved: docs/results/audit/audit-test-compilation.txt
+PASS: Historical evidence preserved: docs/results/audit/audit-test-invocation.txt
+PASS: Historical evidence preserved: docs/results/audit/audit-test-report.md
+PASS: Historical evidence preserved: docs/results/audit/benchmark-invocation.txt
+PASS: Historical evidence preserved: docs/results/audit/cancelled-export.csv
+PASS: Historical evidence preserved: docs/results/audit/cli-checks.csv
+PASS: Historical evidence preserved: docs/results/audit/cli-interactive.txt
+PASS: Historical evidence preserved: docs/results/audit/cli-invalid.txt
+PASS: Historical evidence preserved: docs/results/audit/cli-target1.txt
+PASS: Historical evidence preserved: docs/results/audit/cli-target2.txt
+PASS: Historical evidence preserved: docs/results/audit/cli-target3.txt
+PASS: Historical evidence preserved: docs/results/audit/cli-unreachable.txt
+PASS: Historical evidence preserved: docs/results/audit/csv-cancellation-before-fix.txt
+PASS: Historical evidence preserved: docs/results/audit/extended-generations.csv
+PASS: Historical evidence preserved: docs/results/audit/extended-runs.csv
+PASS: Historical evidence preserved: docs/results/audit/extended-summary.csv
+PASS: Historical evidence preserved: docs/results/audit/maven-clean-build.txt
+PASS: Historical evidence preserved: docs/results/audit/maven-clean-verify.txt
+PASS: Historical evidence preserved: docs/results/audit/maven-online-clean-verify.txt
+PASS: Historical evidence preserved: docs/results/audit/source-scan.txt
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline-invocation.txt
+PASS: Historical evidence preserved: docs/results/audit/ui-invocation.txt
+PASS: Historical evidence preserved: docs/results/audit/benchmark/checks.csv
+PASS: Historical evidence preserved: docs/results/audit/benchmark/configuration.csv
+PASS: Historical evidence preserved: docs/results/audit/benchmark/console-demo.txt
+PASS: Historical evidence preserved: docs/results/audit/benchmark/ga-checks.txt
+PASS: Historical evidence preserved: docs/results/audit/benchmark/generations.csv
+PASS: Historical evidence preserved: docs/results/audit/benchmark/part-a-testmatrix.txt
+PASS: Historical evidence preserved: docs/results/audit/benchmark/part-a-testrobot.txt
+PASS: Historical evidence preserved: docs/results/audit/benchmark/required-summary.csv
+PASS: Historical evidence preserved: docs/results/audit/benchmark/runs.csv
+PASS: Historical evidence preserved: docs/results/audit/benchmark/test-report.md
+PASS: Historical evidence preserved: docs/results/audit/ui/fk-workspace.png
+PASS: Historical evidence preserved: docs/results/audit/ui/ik-target-1.png
+PASS: Historical evidence preserved: docs/results/audit/ui/ik-target-2.png
+PASS: Historical evidence preserved: docs/results/audit/ui/ik-target-3.png
+PASS: Historical evidence preserved: docs/results/audit/ui/ik-workspace.png
+PASS: Historical evidence preserved: docs/results/audit/ui/launch-smoke.txt
+PASS: Historical evidence preserved: docs/results/audit/ui/studio-fk-1024x768.png
+PASS: Historical evidence preserved: docs/results/audit/ui/studio-fk-1280x720.png
+PASS: Historical evidence preserved: docs/results/audit/ui/studio-fk-1366x768.png
+PASS: Historical evidence preserved: docs/results/audit/ui/studio-fk-1440x900.png
+PASS: Historical evidence preserved: docs/results/audit/ui/studio-ik-1024x768.png
+PASS: Historical evidence preserved: docs/results/audit/ui/studio-ik-1280x720.png
+PASS: Historical evidence preserved: docs/results/audit/ui/studio-ik-1366x768.png
+PASS: Historical evidence preserved: docs/results/audit/ui/studio-ik-1440x900.png
+PASS: Historical evidence preserved: docs/results/audit/ui/ui-export.csv
+PASS: Historical evidence preserved: docs/results/audit/ui/ui-layout-results.csv
+PASS: Historical evidence preserved: docs/results/audit/ui/ui-test-report.md
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/fk-workspace.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/ik-workspace.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/launch-smoke.txt
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/studio-fk-1024x768.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/studio-fk-1280x720.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/studio-fk-1366x768.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/studio-fk-1440x900.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/studio-ik-1024x768.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/studio-ik-1280x720.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/studio-ik-1366x768.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/studio-ik-1440x900.png
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/ui-export.csv
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/ui-layout-results.csv
+PASS: Historical evidence preserved: docs/results/audit/ui-baseline/ui-test-report.md
+PASS: Stylesheet preserved byte-for-byte at its absolute resource path
+Retained existing derived evidence/plots without metadata churn: docs/generated/convergence-seed42.svg
+PASS: Git index unchanged (no staging, commit or reset)
+PASS: Git HEAD unchanged
+PASS: Exactly 14 production Java sources
+PASS: Exactly six test/support Java sources
+PASS: Package matches source path: src/test/java/com/robotics/ga/GeneticAlgorithmChecks.java
+PASS: Package matches source path: src/test/java/com/robotics/ga/GeneticAlgorithmDemo.java
+PASS: Package matches source path: src/test/java/com/robotics/kinematics/TestMatrix.java
+PASS: Package matches source path: src/test/java/com/robotics/kinematics/TestRobot.java
+PASS: Package matches source path: src/test/java/com/robotics/service/AssignmentAuditChecks.java
+PASS: Package matches source path: src/test/java/com/robotics/ui/InverseKinematicsUiChecks.java
+PASS: Package matches source path: src/main/java/com/robotics/app/MainApp.java
+PASS: Package matches source path: src/main/java/com/robotics/ga/Chromosome.java
+PASS: Package matches source path: src/main/java/com/robotics/ga/GAConfig.java
+PASS: Package matches source path: src/main/java/com/robotics/ga/GAResult.java
+PASS: Package matches source path: src/main/java/com/robotics/ga/GenerationResult.java
+PASS: Package matches source path: src/main/java/com/robotics/ga/GeneticAlgorithm.java
+PASS: Package matches source path: src/main/java/com/robotics/kinematics/MatrixUtils.java
+PASS: Package matches source path: src/main/java/com/robotics/kinematics/RobotArm2D.java
+PASS: Package matches source path: src/main/java/com/robotics/service/IKRunRequest.java
+PASS: Package matches source path: src/main/java/com/robotics/service/IKSolverTask.java
+PASS: Package matches source path: src/main/java/com/robotics/service/InverseKinematicsRunner.java
+PASS: Package matches source path: src/main/java/com/robotics/ui/ArmVisualizer.java
+PASS: Package matches source path: src/main/java/com/robotics/ui/InverseKinematicsPane.java
+PASS: Package matches source path: src/main/java/com/robotics/util/IKCsvExporter.java
+PASS: All seeded results match historical audit exactly: extended-runs.csv (320 rows)
+PASS: All seeded results match historical audit exactly: extended-generations.csv (4270 rows)
+PASS: All seeded results match historical audit exactly: extended-summary.csv (3 rows)

@@ -18,7 +18,7 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "Maven compilation failed with exit code $LASTEXITCODE."
     }
-    & java -Xmx512m -cp 'target/test-classes;target/classes' com.robotics.GeneticAlgorithmDemo $ResultsDirectory
+    & java -Xmx512m -cp 'target/test-classes;target/classes' com.robotics.ga.GeneticAlgorithmDemo $ResultsDirectory
     if ($LASTEXITCODE -ne 0) {
         throw "Automated checks failed with exit code $LASTEXITCODE. See $ResultsDirectory\test-report.md."
     }

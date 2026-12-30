@@ -1,0 +1,94 @@
+--- PAGE 1 ---
+UNIVERSITI PUTRA MALAYSIA 
+FAKULTI SAINS KOMPUTER DAN TEKNOLOGI MAKLUMAT 
+CSC4702/CSC4702 (ROBOTIC SYSTEM DEVELOPMENT) 
+Semester I 2026/2027 (Group 2) 
+ASSIGNMENT 1: FORWARD AND INVERSE KINEMATICS 
+Date of Submission: Friday 1/1/2027. 
+Part A (Forward Kinematics) 
+Draw a UML diagram and write a JavaFX program that lets the user to enter two rotation angles, q1 
+and q2, lengths of two arms a1 and a2, of a simple 2 -D SCARA robot. Your program should then be 
+able to draw the robotic arm pose. The program should also be able to reverse the motion.  
+The position of second joint, i.e. where q2 rotates, and the position of the end -effector can be 
+described and calculated by their homogeneous transformation matrices. The position of the first 
+joint, i.e. where q1 rotates remains fixed. For example, the h omogeneous transformation matrix can 
+be used to find the coordinate of an arbitrary point P in coordinate of frame {A} from the perspective 
+of frame {B} as follows: 
+𝑃𝐴 =  𝑇𝐵
+𝐴. 𝑃𝐵
+(
+𝑥 𝐴
+𝑦 𝐴
+1
+) = (
+𝑐𝑜𝑠𝜃 −𝑠𝑖𝑛𝜃 𝑡𝑥
+𝑠𝑖𝑛𝜃 𝑐𝑜𝑠𝜃 𝑡𝑦
+0 0 1
+) (
+𝑥𝐵
+𝑦𝐵
+1
+) 
+If there are more than two frames involved, 𝑃𝐴 can be found by simply multiplying the homogeneous 
+transformation matrices of frame(i -1) and frame(i) to obtain the final homogeneous transformation 
+matrix. For example, if there is another frame C, 𝑇𝐶
+𝐴 =  𝑇𝐵
+𝐴. 𝑇𝐶
+𝐵.
+
+
+--- PAGE 2 ---
+Part B (Inverse Kinematics) 
+Determine the joint angles 𝜃1and 𝜃2that allow the end effector to reach a given target point 
+(𝑥𝑡𝑎𝑟𝑔𝑒𝑡, 𝑦𝑡𝑎𝑟𝑔𝑒𝑡). 
+Instead of using the closed-form solution, you will use a genetic algorithm to optimize the joint 
+angles. 
+1. Implement Genetic Algorithm in Java to search for the joint angles that minimize the error 
+between the desired end effector position and the position computed by the forward 
+kinematics.  
+2. The fitness function should be the eucliden distance between the target and the computed 
+position. 
+3. Implement standard GA operators such as the type of selection (Roulette wheel or 
+tournament selection), crossover (single-point or uniform crossover) or mutation (random 
+perturbation of joint angles). 
+4. Use object-oriented approach and define relevant classes such as GeneticAlgorithm, 
+2DRobotArm etc. 
+5. There must be one class to input a target position (x,y), run the GA, and output the joint 
+angles found in each generation and its corresponding end effector position.  
+6. Test your program on at least three different target positions with error less than 0.01 units 
+from target. 
+7. Write a report explaining your choice of GA parameters and discuss convergence behaviour. 
+Include screenshots of your outputs showing the results for all test points. Submit both the 
+report and your source code. 
+8. Optional: show the animation of intermediate arm movements using JavaFX or a simulation 
+software (see Important Note on Tools below). 
+ 
+Important Note on Tools 
+All forward and inverse kinematics calculations must be implemented in your own Java code . You 
+may not use built -in kinematics or IK solver functions from any robotics software or library (e.g. 
+RoboDK, CoppeliaSim, Webots, MATLAB Robotics Toolbox, ROS MoveIt). 
+For animation only, you may use JavaFX (recommended) or a simulation software to visualise the arm 
+movement, provided that: 
+• the joint angles driving the animation come directly from your own program (your FK input 
+values or your GA output for each generation); 
+• the software is used only to set joint angles and display the arm, not to compute positions or 
+solve for angles; 
+• you explain in your report how the joint angles were passed from your program to the 
+software (e.g. exported file, socket or manual input), with screenshots. 
+ 
+
+--- PAGE 3 ---
+Your report must show: 
+1. Forward kinematics: the homogeneous transformation matrices, the multiplication steps, and 
+a manual calculation of the end -effector position for at least one input set (q1, q2, a1, a2), 
+compared with your program’s output. 
+2. Inverse kinematics: chromosome representation, fitness function, GA operators and 
+parameter values (population size, crossover rate, mutation rate, number of generations). 
+3. Results: for each test target, the joint angles found, the end -effector position computed by 
+your FK, and the final error. 
+ 
+Using a software’s built-in kinematics or IK functions in place of your own implementation will result 
+in zero marks for the affected part. 
+ 
+Submit your source code, report and demo video via PutraBlast. The report must include the UML 
+diagram and output screenshots, including screenshots of the output. 
