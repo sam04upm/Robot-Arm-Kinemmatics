@@ -19,9 +19,9 @@ try {
     foreach ($jar in $fxJars) {
         if (-not (Test-Path -LiteralPath $jar)) { throw "JavaFX runtime not found: $jar" }
     }
-    & java -Xmx512m --module-path ($fxJars -join ';') --add-modules javafx.controls -cp 'target/test-classes;target/classes' com.robotics.InverseKinematicsUiChecks $ResultsDirectory
+    & java -Xmx512m --module-path ($fxJars -join ';') --add-modules javafx.controls -cp 'target/test-classes;target/classes' com.robotics.ui.InverseKinematicsUiChecks $ResultsDirectory
     if ($LASTEXITCODE -ne 0) { throw "UI checks failed. See $ResultsDirectory\ui-test-report.md." }
-    & java -Xmx512m '-Drobotics.launchSmoke=true' --module-path ($fxJars -join ';') --add-modules javafx.controls -cp 'target/test-classes;target/classes' com.robotics.InverseKinematicsUiChecks $ResultsDirectory
+    & java -Xmx512m '-Drobotics.launchSmoke=true' --module-path ($fxJars -join ';') --add-modules javafx.controls -cp 'target/test-classes;target/classes' com.robotics.ui.InverseKinematicsUiChecks $ResultsDirectory
     if ($LASTEXITCODE -ne 0) { throw "Application launch smoke check failed." }
 } finally {
     Pop-Location

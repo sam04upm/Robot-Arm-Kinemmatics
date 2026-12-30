@@ -1,0 +1,38 @@
+[
+  {
+    "case": "cli-target1",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "result": "# status=CONVERGED seed=42 final_generation=7 error=0.0074142547"
+  },
+  {
+    "case": "cli-target2",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "result": "# status=CONVERGED seed=42 final_generation=20 error=0.0069809176"
+  },
+  {
+    "case": "cli-target3",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "result": "# status=CONVERGED seed=42 final_generation=26 error=0.0090296823"
+  },
+  {
+    "case": "cli-interactive",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "result": "# status=CONVERGED seed=42 final_generation=7 error=0.0074142547"
+  },
+  {
+    "case": "cli-invalid",
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "result": "Arm lengths and their sum must be finite and positive."
+  },
+  {
+    "case": "cli-unreachable",
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "result": "Target is outside the reachable annular workspace [0.0, 2.0]."
+  }
+]

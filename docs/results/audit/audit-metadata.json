@@ -1,0 +1,17 @@
+{
+  "completed_at": "2026-12-30T00:03:51.629490+08:00",
+  "base_commit": "de554534c2150b648b4d644c7b877793a1a3b90d",
+  "java_version": "23.0.1",
+  "compiler_release": 17,
+  "javafx_version": "17.0.8",
+  "production_source_count": 16,
+  "test_source_count": 4,
+  "extended_audit_assertions": 58514,
+  "ui_assertions": 957,
+  "ui_launch_assertions": 3,
+  "required_seed_runs": 300,
+  "generated_target_runs": 20,
+  "final_failures": 0,
+  "historical_failure_log": "csv-cancellation-before-fix.txt",
+  "gui_scope": "Real JavaFX application-level tests and Scene snapshots; no OS mouse/keyboard or native file-dialog testing."
+}

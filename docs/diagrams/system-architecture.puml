@@ -1,0 +1,49 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultFontName SansSerif
+skinparam packageStyle rectangle
+skinparam nodesep 45
+skinparam ranksep 55
+title SCARA Kinematics Studio - runtime architecture
+
+package "JavaFX application thread" {
+  component "MainApp\nheader, tabs and FK controls\nFK display robot + ArmVisualizer\n60-keyframe FK Timeline" as Main
+  component "InverseKinematicsPane\ninputs, metrics, table and chart\nseparate IK display robot + ArmVisualizer\nreplay Timeline + queue pump" as Pane
+}
+package "Pane's single daemon worker executor" {
+  component "IKSolverTask\nTask<GAResult>\ncooperative stop flag" as Solver
+  component "Anonymous CSV Task<Void>\nin exportCsv" as CsvTask
+}
+package "Pure Java application code" {
+  component "GeneticAlgorithm\nselection / crossover / mutation / elitism\nper-call Random and populations" as GA
+  component "Local evaluation RobotArm2D\nsetAngles + forwardKinematics\nnever shared with the display" as Evaluator
+  component "MatrixUtils\ncustom 3 x 3 transforms\nand multiplication" as Matrix
+  component "IKCsvExporter\ninterruptible temporary write\nthen destination replacement" as Csv
+}
+component "InverseKinematicsRunner\nconsole input and generation output" as CLI
+artifact "UTF-8 CSV file" as File
+
+Main *-right- Pane : owns / closes
+Main ..> Matrix : via FK display robot
+Pane --> Solver : submit IKRunRequest
+Solver --> Pane : immutable generation queue\nand final GAResult
+Pane --> CsvTask : completed-run snapshot
+Solver --> GA : solve(request values)
+GA --> Evaluator : evaluate every new chromosome
+Evaluator --> Matrix : T1 * T2
+CsvTask --> Csv : write off FX thread
+Csv --> File : replace on completion
+CLI --> GA : same engine
+
+legend bottom
+Input snapshots: IKRunRequest + GAConfig. Output: GenerationResult + immutable GAResult.history.
+Only the FX thread mutates the display robots. The solver owns a separate evaluation robot.
+Queue: ConcurrentLinkedQueue, drained on FX thread every >=100 ms, at most 500 records per batch.
+Cancel retains completed generations; reset/close also interrupt and invalidate stale callbacks.
+Search and export jobs share one executor. The GA and FK core have no JavaFX dependency.
+endlegend
+@enduml

@@ -1,0 +1,4 @@
+Target (1.0, 1.0), seed 42: generation 7, angles (90.17936895, -90.56356843), endpoint (0.99684694, 0.99328960), error 0.0074142547
+Target (0.5, 1.5), seed 43: generation 16, angles (34.14542087, 75.55102150), endpoint (0.49057883, 1.50278673), error 0.0098246774
+Target (-1.0, 0.5), seed 44: generation 18, angles (97.22368806, 112.00369510), endpoint (-0.99843221, 0.50378600), error 0.0040977769
+PASS: 4154 assertions.

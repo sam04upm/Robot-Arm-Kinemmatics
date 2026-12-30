@@ -34,12 +34,25 @@
             </plugin>
 
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <!-- Console examples are invoked by GeneticAlgorithmDemo, not JUnit. -->
+                    <excludes>
+                        <exclude>**/TestMatrix.java</exclude>
+                        <exclude>**/TestRobot.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+            <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
 
                 <configuration>
-                    <mainClass>com.robotics.MainApp</mainClass>
+                    <mainClass>com.robotics.app.MainApp</mainClass>
                 </configuration>
             </plugin>
         </plugins>

@@ -1,0 +1,183 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam classAttributeFontSize 11
+skinparam classBackgroundColor #F1F7FB
+skinparam classBorderColor #31506B
+skinparam ArrowColor #31506B
+skinparam packageStyle rectangle
+hide empty members
+
+title Kinematics and GA - source declarations
+package "com.robotics.ga" {
+class "Chromosome" as Chromosome <<record>> {
+  - q1 : double {final}
+  - q2 : double {final}
+  + Chromosome(double, double)
+  + normalized(double, double) : Chromosome
+  + {static} normalizeAngle(double, double, double) : double
+  + q1() : double <<implicit>>
+  + q2() : double <<implicit>>
+}
+class "GAConfig" as GAConfig <<record>> {
+  - populationSize : int {final}
+  - maxGenerations : int {final}
+  - crossoverRate : double {final}
+  - mutationProbability : double {final}
+  - tournamentSize : int {final}
+  - eliteCount : int {final}
+  - minAngle : double {final}
+  - maxAngle : double {final}
+  - targetError : double {final}
+  - randomSeed : Long {final}
+  - initialMutationMagnitude : double {final}
+  - finalMutationMagnitude : double {final}
+  + GAConfig()
+  + GAConfig(int, int, double, double, int, int, double, double, double, Long)
+  + GAConfig(int, int, double, double, int, int, double, double, double, Long, double, double)
+  + {static} defaults() : GAConfig
+  + withSeed(Long) : GAConfig
+  + withMaxGenerations(int) : GAConfig
+  + mutationMagnitude(int) : double
+  - {static} isProbability(double) : boolean
+  + populationSize() : int <<implicit>>
+  + maxGenerations() : int <<implicit>>
+  + crossoverRate() : double <<implicit>>
+  + mutationProbability() : double <<implicit>>
+  + tournamentSize() : int <<implicit>>
+  + eliteCount() : int <<implicit>>
+  + minAngle() : double <<implicit>>
+  + maxAngle() : double <<implicit>>
+  + targetError() : double <<implicit>>
+  + randomSeed() : Long <<implicit>>
+  + initialMutationMagnitude() : double <<implicit>>
+  + finalMutationMagnitude() : double <<implicit>>
+}
+class "GAResult" as GAResult <<record>> {
+  - history : List<GenerationResult> {final}
+  - status : Status {final}
+  - randomSeed : long {final}
+  + GAResult(List<GenerationResult>, Status, long)
+  + converged() : boolean
+  + best() : GenerationResult
+  + history() : List<GenerationResult> <<implicit>>
+  + status() : Status <<implicit>>
+  + randomSeed() : long <<implicit>>
+}
+enum "GAResult.Status" as GAResult_Status {
+  + CONVERGED
+  + MAX_GENERATIONS
+  + CANCELLED
+}
+class "GenerationResult" as GenerationResult <<record>> {
+  - generation : int {final}
+  - q1 : double {final}
+  - q2 : double {final}
+  - endEffectorX : double {final}
+  - endEffectorY : double {final}
+  - error : double {final}
+  + GenerationResult(int, double, double, double, double, double)
+  + chromosome() : Chromosome
+  + generation() : int <<implicit>>
+  + q1() : double <<implicit>>
+  + q2() : double <<implicit>>
+  + endEffectorX() : double <<implicit>>
+  + endEffectorY() : double <<implicit>>
+  + error() : double <<implicit>>
+}
+class "GeneticAlgorithm" as GeneticAlgorithm <<final>> {
+  - {static} STAGNATION_LIMIT : int {final}
+  - {static} IMMIGRANT_FRACTION : double {final}
+  - {static} BY_ERROR : Comparator<Candidate> {final}
+  - config : GAConfig {final}
+  + GeneticAlgorithm()
+  + GeneticAlgorithm(GAConfig)
+  + config() : GAConfig
+  + solve(RobotArm2D, double, double) : GAResult
+  + solve(double, double, double, double) : GAResult
+  + solve(double, double, double, double, Consumer<GenerationResult>, BooleanSupplier) : GAResult
+  - nextGeneration(List<Candidate>, int, boolean, Random, RobotArm2D, double, double) : List<Candidate>
+  - tournamentSelect(List<Candidate>, Random) : Candidate
+  ~ crossover(Chromosome, Chromosome, Random) : Chromosome
+  ~ mutate(Chromosome, double, Random) : Chromosome
+  - randomChromosome(Random) : Chromosome
+  - evaluate(Chromosome, RobotArm2D, double, double) : Candidate
+  - {static} validateTarget(double, double, double, double) : void
+}
+class "GeneticAlgorithm.Candidate" as GeneticAlgorithm_Candidate <<private record>> {
+  - chromosome : Chromosome {final}
+  - x : double {final}
+  - y : double {final}
+  - error : double {final}
+  + chromosome() : Chromosome <<implicit>>
+  + x() : double <<implicit>>
+  + y() : double <<implicit>>
+  + error() : double <<implicit>>
+  - Candidate(Chromosome, double, double, double) <<implicit>>
+}
+}
+package "com.robotics.kinematics" {
+class "MatrixUtils" as MatrixUtils {
+  + {static} createTransform(double, double) : double[][]
+  + {static} multiply(double[][], double[][]) : double[][]
+  + {static} printMatrix(double[][]) : void
+  + MatrixUtils() <<implicit>>
+}
+class "RobotArm2D" as RobotArm2D {
+  - a1 : double
+  - a2 : double
+  - q1 : double
+  - q2 : double
+  + RobotArm2D(double, double)
+  + setLengths(double, double) : void
+  + setAngles(double, double) : void
+  + getT1() : double[][]
+  + getT2() : double[][]
+  + getFinalTransform() : double[][]
+  + getJointPosition() : double[]
+  + forwardKinematics() : double[]
+  + getA1() : double
+  + getA2() : double
+  + getQ1() : double
+  + getQ2() : double
+}
+}
+package "com.robotics.service" {
+class "IKRunRequest" as IKRunRequest <<record>> {
+  - a1 : double {final}
+  - a2 : double {final}
+  - targetX : double {final}
+  - targetY : double {final}
+  - config : GAConfig {final}
+  + IKRunRequest(double, double, double, double, GAConfig)
+  + reachable() : boolean
+  + a1() : double <<implicit>>
+  + a2() : double <<implicit>>
+  + targetX() : double <<implicit>>
+  + targetY() : double <<implicit>>
+  + config() : GAConfig <<implicit>>
+}
+}
+GeneticAlgorithm --> "1" GAConfig : config
+GeneticAlgorithm ..> RobotArm2D : creates local evaluationArm
+GeneticAlgorithm ..> GeneticAlgorithm_Candidate : creates / sorts local populations
+GeneticAlgorithm ..> GAResult : returns
+GeneticAlgorithm_Candidate --> "1" Chromosome : chromosome
+GeneticAlgorithm ..> GenerationResult : creates one per completed generation
+GAResult --> "1..*" GenerationResult : immutable history
+GAResult --> "1" GAResult_Status : status
+GenerationResult ..> Chromosome : chromosome() creates a value
+RobotArm2D ..> MatrixUtils : createTransform / multiply
+IKRunRequest --> "1" GAConfig : config
+legend bottom
++ public | - private | # protected | ~ package access
+Parameter types shown; full names/signatures are in generated/source-members.csv.
+Record accessors/canonical and default constructors marked implicit where generated.
+Object/Record equality methods, enum utility methods, anonymous classes and inherited members omitted.
+Multiplicity 1 describes initialized application state; optional state is 0..1.
+Plain associations do not assert exclusive ownership of immutable shared values.
+endlegend
+@enduml

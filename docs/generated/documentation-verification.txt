@@ -1,0 +1,260 @@
+Documentation verification: PASS
+
+PASS: SHA-256 matches pom.xml
+PASS: SHA-256 matches src/main/java/com/robotics/app/MainApp.java
+PASS: SHA-256 matches src/main/java/com/robotics/ga/Chromosome.java
+PASS: SHA-256 matches src/main/java/com/robotics/ga/GAConfig.java
+PASS: SHA-256 matches src/main/java/com/robotics/ga/GAResult.java
+PASS: SHA-256 matches src/main/java/com/robotics/ga/GenerationResult.java
+PASS: SHA-256 matches src/main/java/com/robotics/ga/GeneticAlgorithm.java
+PASS: SHA-256 matches src/main/java/com/robotics/kinematics/MatrixUtils.java
+PASS: SHA-256 matches src/main/java/com/robotics/kinematics/RobotArm2D.java
+PASS: SHA-256 matches src/main/java/com/robotics/service/IKRunRequest.java
+PASS: SHA-256 matches src/main/java/com/robotics/service/IKSolverTask.java
+PASS: SHA-256 matches src/main/java/com/robotics/service/InverseKinematicsRunner.java
+PASS: SHA-256 matches src/main/java/com/robotics/ui/ArmVisualizer.java
+PASS: SHA-256 matches src/main/java/com/robotics/ui/InverseKinematicsPane.java
+PASS: SHA-256 matches src/main/java/com/robotics/util/IKCsvExporter.java
+PASS: SHA-256 matches src/main/resources/com/robotics/robotics.css
+PASS: SHA-256 matches src/test/java/com/robotics/ga/GeneticAlgorithmChecks.java
+PASS: SHA-256 matches src/test/java/com/robotics/ga/GeneticAlgorithmDemo.java
+PASS: SHA-256 matches src/test/java/com/robotics/kinematics/TestMatrix.java
+PASS: SHA-256 matches src/test/java/com/robotics/kinematics/TestRobot.java
+PASS: SHA-256 matches src/test/java/com/robotics/service/AssignmentAuditChecks.java
+PASS: SHA-256 matches src/test/java/com/robotics/ui/InverseKinematicsUiChecks.java
+PASS: SHA-256 matches results/audit/extended-runs.csv
+PASS: SHA-256 matches results/audit/extended-generations.csv
+PASS: SHA-256 matches results/audit/audit-metadata.json
+PASS: 20 application/test Java source files present
+PASS: Manifest covers every application/test Java source
+PASS: Parsed declaration inventory covers every application/test Java source
+PASS: Inventory has 29 named types and 486 declarations
+PASS: Full UML contains MainApp
+PASS: Full UML contains Chromosome
+PASS: Full UML contains GAConfig
+PASS: Full UML contains GAResult
+PASS: Full UML contains GAResult.Status
+PASS: Full UML contains GenerationResult
+PASS: Full UML contains GeneticAlgorithm
+PASS: Full UML contains GeneticAlgorithm.Candidate
+PASS: Full UML contains MatrixUtils
+PASS: Full UML contains RobotArm2D
+PASS: Full UML contains IKRunRequest
+PASS: Full UML contains IKSolverTask
+PASS: Full UML contains InverseKinematicsRunner
+PASS: Full UML contains ArmVisualizer
+PASS: Full UML contains InverseKinematicsPane
+PASS: Full UML contains IKCsvExporter
+PASS: Seven editable PlantUML diagrams present
+PASS: Rendered SVG is valid and contains no syntax-error page: class-overview.svg
+PASS: SVG is current: class-overview.svg
+PASS: Rendered SVG is valid and contains no syntax-error page: classes.svg
+PASS: SVG is current: classes.svg
+PASS: Rendered SVG is valid and contains no syntax-error page: core-classes.svg
+PASS: SVG is current: core-classes.svg
+PASS: Rendered SVG is valid and contains no syntax-error page: ga-flow.svg
+PASS: SVG is current: ga-flow.svg
+PASS: Rendered SVG is valid and contains no syntax-error page: system-architecture.svg
+PASS: SVG is current: system-architecture.svg
+PASS: Rendered SVG is valid and contains no syntax-error page: test-classes.svg
+PASS: SVG is current: test-classes.svg
+PASS: Rendered SVG is valid and contains no syntax-error page: ui-classes.svg
+PASS: SVG is current: ui-classes.svg
+PASS: Local link resolves: README.md -> docs/GENETIC_ALGORITHM.md
+PASS: Local link resolves: README.md -> docs/README.md
+PASS: Local link resolves: README.md -> docs/RESULTS_AND_CONVERGENCE.md
+PASS: Local link resolves: README.md -> docs/generated/RESULTS.md
+PASS: Local link resolves: README.md -> docs/results/audit/extended-runs.csv
+PASS: Local link resolves: README.md -> docs/results/audit/extended-generations.csv
+PASS: Local link resolves: README.md -> docs/results/audit/ui/ui-test-report.md
+PASS: Local link resolves: README.md -> docs/ASSIGNMENT_COMPLIANCE.md
+PASS: Local link resolves: README.md -> docs/results/package-refactor-2026-12-31/refactor-report.md
+PASS: Code fences balanced: README.md
+PASS: No escaped newline artifacts: README.md
+PASS: Local link resolves: docs/tools/README.md -> ../generated/diagram-rendering.txt
+PASS: Local link resolves: docs/tools/README.md -> ../generated/maven-verify.txt
+PASS: Local link resolves: docs/tools/README.md -> ../generated/convergence-seed42.png
+PASS: Code fences balanced: docs/tools/README.md
+PASS: No escaped newline artifacts: docs/tools/README.md
+PASS: Local link resolves: docs/generated/RESULTS.md -> required-target-results.csv
+PASS: Local link resolves: docs/generated/RESULTS.md -> selected-generation-histories.csv
+PASS: Local link resolves: docs/generated/RESULTS.md -> required-target-summary.csv
+PASS: Local link resolves: docs/generated/RESULTS.md -> selected-history-analysis.csv
+PASS: Local link resolves: docs/generated/RESULTS.md -> ../results/audit/extended-runs.csv
+PASS: Local link resolves: docs/generated/RESULTS.md -> ../results/audit/extended-generations.csv
+PASS: Local link resolves: docs/generated/RESULTS.md -> ../results/audit/benchmark/test-report.md
+PASS: Local link resolves: docs/generated/RESULTS.md -> ../results/audit/audit-test-report.md
+PASS: Local link resolves: docs/generated/RESULTS.md -> ../results/audit/ui/ui-test-report.md
+PASS: Code fences balanced: docs/generated/RESULTS.md
+PASS: No escaped newline artifacts: docs/generated/RESULTS.md
+PASS: Local link resolves: docs/ARCHITECTURE.md -> generated/source-manifest.csv
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/classes.puml
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/classes.svg
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/core-classes.puml
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/core-classes.svg
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/ui-classes.puml
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/ui-classes.svg
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/test-classes.puml
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/test-classes.svg
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/class-overview.puml
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/class-overview.svg
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/system-architecture.puml
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/system-architecture.svg
+PASS: Local link resolves: docs/ARCHITECTURE.md -> diagrams/system-architecture.svg
+PASS: Local link resolves: docs/ARCHITECTURE.md -> generated/source-members.csv
+PASS: Local link resolves: docs/ARCHITECTURE.md -> results/audit/audit-test-report.md
+PASS: Local link resolves: docs/ARCHITECTURE.md -> results/audit/ui/ui-test-report.md
+PASS: Local link resolves: docs/ARCHITECTURE.md -> SCREENSHOTS_AND_DEMO.md
+PASS: Code fences balanced: docs/ARCHITECTURE.md
+PASS: No escaped newline artifacts: docs/ARCHITECTURE.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> README.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> diagrams/classes.puml
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> FORWARD_KINEMATICS.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> GENETIC_ALGORITHM.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> RESULTS_AND_CONVERGENCE.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> SCREENSHOTS_AND_DEMO.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/package-refactor-2026-12-31/refactor-report.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> ../../docs/ASSIGNMENT-KINEMATICS_CSC4702_CSC4702_2026_2027.pdf
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/assignment-page-1.png
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/assignment-page-2.png
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/assignment-page-3.png
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/ui/fk-workspace.png
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/benchmark/part-a-testmatrix.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/benchmark/part-a-testrobot.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/cli-checks.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/ui/ik-target-1.png
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/ui/ik-target-2.png
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/ui/ik-target-3.png
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/extended-summary.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/extended-runs.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/extended-generations.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/source-scan.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/maven-clean-build.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/maven-clean-verify.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/maven-online-clean-verify.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/benchmark/part-a-testmatrix.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/benchmark/part-a-testrobot.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/benchmark/ga-checks.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/benchmark/test-report.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/benchmark/runs.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/benchmark/generations.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/audit-test-report.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/audit-checks.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/ui/ui-test-report.md
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/ui-invocation.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/ui/ui-layout-results.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/ui/launch-smoke.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/cli-checks.csv
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/csv-cancellation-before-fix.txt
+PASS: Local link resolves: docs/ASSIGNMENT_COMPLIANCE.md -> results/audit/audit-before-fix-checks.csv
+PASS: Code fences balanced: docs/ASSIGNMENT_COMPLIANCE.md
+PASS: No escaped newline artifacts: docs/ASSIGNMENT_COMPLIANCE.md
+PASS: Local link resolves: docs/FORWARD_KINEMATICS.md -> results/audit/benchmark/part-a-testmatrix.txt
+PASS: Local link resolves: docs/FORWARD_KINEMATICS.md -> results/audit/benchmark/part-a-testrobot.txt
+PASS: Local link resolves: docs/FORWARD_KINEMATICS.md -> results/audit/benchmark/checks.csv
+PASS: Local link resolves: docs/FORWARD_KINEMATICS.md -> results/audit/benchmark/ga-checks.txt
+PASS: Local link resolves: docs/FORWARD_KINEMATICS.md -> results/audit/audit-checks.csv
+PASS: Local link resolves: docs/FORWARD_KINEMATICS.md -> results/audit/ui/ui-test-report.md
+PASS: Code fences balanced: docs/FORWARD_KINEMATICS.md
+PASS: No escaped newline artifacts: docs/FORWARD_KINEMATICS.md
+PASS: Local link resolves: docs/GENETIC_ALGORITHM.md -> RESULTS_AND_CONVERGENCE.md
+PASS: Local link resolves: docs/GENETIC_ALGORITHM.md -> diagrams/ga-flow.svg
+PASS: Local link resolves: docs/GENETIC_ALGORITHM.md -> diagrams/ga-flow.puml
+PASS: Local link resolves: docs/GENETIC_ALGORITHM.md -> ARCHITECTURE.md
+PASS: Local link resolves: docs/GENETIC_ALGORITHM.md -> RESULTS_AND_CONVERGENCE.md
+PASS: Code fences balanced: docs/GENETIC_ALGORITHM.md
+PASS: No escaped newline artifacts: docs/GENETIC_ALGORITHM.md
+PASS: Local link resolves: docs/README.md -> results/package-refactor-2026-12-31/refactor-report.md
+PASS: Local link resolves: docs/README.md -> ARCHITECTURE.md
+PASS: Local link resolves: docs/README.md -> FORWARD_KINEMATICS.md
+PASS: Local link resolves: docs/README.md -> GENETIC_ALGORITHM.md
+PASS: Local link resolves: docs/README.md -> RESULTS_AND_CONVERGENCE.md
+PASS: Local link resolves: docs/README.md -> generated/RESULTS.md
+PASS: Local link resolves: docs/README.md -> SCREENSHOTS_AND_DEMO.md
+PASS: Local link resolves: docs/README.md -> ASSIGNMENT_COMPLIANCE.md
+PASS: Local link resolves: docs/README.md -> tools/README.md
+PASS: Local link resolves: docs/README.md -> diagrams/classes.puml
+PASS: Local link resolves: docs/README.md -> diagrams/classes.svg
+PASS: Local link resolves: docs/README.md -> diagrams/core-classes.puml
+PASS: Local link resolves: docs/README.md -> diagrams/core-classes.svg
+PASS: Local link resolves: docs/README.md -> diagrams/ui-classes.puml
+PASS: Local link resolves: docs/README.md -> diagrams/ui-classes.svg
+PASS: Local link resolves: docs/README.md -> diagrams/test-classes.puml
+PASS: Local link resolves: docs/README.md -> diagrams/test-classes.svg
+PASS: Local link resolves: docs/README.md -> diagrams/class-overview.puml
+PASS: Local link resolves: docs/README.md -> diagrams/class-overview.svg
+PASS: Local link resolves: docs/README.md -> diagrams/system-architecture.puml
+PASS: Local link resolves: docs/README.md -> diagrams/system-architecture.svg
+PASS: Local link resolves: docs/README.md -> diagrams/ga-flow.puml
+PASS: Local link resolves: docs/README.md -> diagrams/ga-flow.svg
+PASS: Local link resolves: docs/README.md -> generated/source-members.csv
+PASS: Local link resolves: docs/README.md -> generated/required-target-results.csv
+PASS: Local link resolves: docs/README.md -> generated/selected-generation-histories.csv
+PASS: Local link resolves: docs/README.md -> generated/required-target-summary.csv
+PASS: Local link resolves: docs/README.md -> generated/selected-history-analysis.csv
+PASS: Local link resolves: docs/README.md -> results/audit/extended-runs.csv
+PASS: Local link resolves: docs/README.md -> results/audit/extended-generations.csv
+PASS: Local link resolves: docs/README.md -> results/audit/benchmark/test-report.md
+PASS: Local link resolves: docs/README.md -> results/audit/audit-test-report.md
+PASS: Local link resolves: docs/README.md -> results/audit/ui/ui-test-report.md
+PASS: Local link resolves: docs/README.md -> results/audit/ui/launch-smoke.txt
+PASS: Local link resolves: docs/README.md -> generated/source-manifest.csv
+PASS: Local link resolves: docs/README.md -> generated/evidence-manifest.csv
+PASS: Local link resolves: docs/README.md -> results/audit/audit-metadata.json
+PASS: Local link resolves: docs/README.md -> generated/documentation-verification.txt
+PASS: Local link resolves: docs/README.md -> generated/maven-verify.txt
+PASS: Local link resolves: docs/README.md -> ../README.md
+PASS: Code fences balanced: docs/README.md
+PASS: No escaped newline artifacts: docs/README.md
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/source-manifest.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/evidence-manifest.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/audit-metadata.json
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/package-refactor-2026-12-31/refactor-report.md
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/RESULTS.md
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/required-target-results.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/selected-generation-histories.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/required-target-summary.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/extended-runs.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/convergence-seed42.png
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/convergence-seed42.svg
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> generated/selected-history-analysis.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/benchmark/runs.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/benchmark/generations.csv
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/maven-online-clean-verify.txt
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/benchmark/part-a-testmatrix.txt
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/benchmark/part-a-testrobot.txt
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/benchmark/ga-checks.txt
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/benchmark/test-report.md
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/audit-test-report.md
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/ui/ui-test-report.md
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/ui/launch-smoke.txt
+PASS: Local link resolves: docs/RESULTS_AND_CONVERGENCE.md -> results/audit/csv-cancellation-before-fix.txt
+PASS: Code fences balanced: docs/RESULTS_AND_CONVERGENCE.md
+PASS: No escaped newline artifacts: docs/RESULTS_AND_CONVERGENCE.md
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/ui-test-report.md
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/ui-layout-results.csv
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/fk-workspace.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/ik-target-1.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/ik-target-2.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/ik-target-3.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/ik-workspace.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/studio-fk-1280x720.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/studio-ik-1280x720.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/studio-fk-1366x768.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/studio-ik-1366x768.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/studio-fk-1440x900.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/studio-ik-1440x900.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/studio-fk-1024x768.png
+PASS: Local link resolves: docs/SCREENSHOTS_AND_DEMO.md -> results/audit/ui/studio-ik-1024x768.png
+PASS: Code fences balanced: docs/SCREENSHOTS_AND_DEMO.md
+PASS: No escaped newline artifacts: docs/SCREENSHOTS_AND_DEMO.md
+PASS: Selected final results exactly preserve original Java rows
+PASS: All 56 selected history rows exactly preserve Java evidence
+PASS: Original extended evidence has 320 runs and 4270 generation rows
+PASS: All 300 required runs have actual success and strict error below 0.01
+PASS: Every recorded error matches independently verified Java FK error
+PASS: Convergence PNG present
+PASS: Convergence SVG is valid XML
+
+255 checks passed; 168 local inline links resolved.
+This validates documentation artifacts and retained evidence; it does not rerun Java/GUI tests.

@@ -1,430 +1,177 @@
-
 # SCARA Kinematics Studio
 
-## Project Overview
+A JavaFX desktop application for CSC4702 Robotic System Development: planar two-link forward kinematics and inverse kinematics using an original real-valued Genetic Algorithm. The FK calculation uses custom 3x3 homogeneous transformations and matrix multiplication. Every GA candidate is evaluated through the existing `RobotArm2D` FK engine. No external GA, analytical IK, numerical IK or robotics solver is used.
 
-SCARA Kinematics Studio is a 2D engineering desktop application built with
-Java and JavaFX for forward and genetic inverse kinematics.
+The application has **Forward Kinematics** and **Inverse Kinematics** tabs, a dark engineering workspace, actual-generation replay, a convergence chart, complete generation history and CSV export.
 
-The application demonstrates Forward Kinematics through
-homogeneous transformation matrices and Inverse Kinematics
-through a custom Genetic Algorithm.
+## Setup and launch
 
-All kinematics calculations are implemented manually
-without external robotics libraries or built-in
-kinematics solvers.
+Requirements: a full JDK capable of compiling release 17, Maven, and a graphical desktop for JavaFX. `pom.xml` targets **Java 17**, uses **JavaFX 17.0.8**, and declares only `javafx-controls` as an application dependency. The recorded Windows checks used **JDK 23.0.1 and Maven 3.9.12**; a separate JDK 17 runtime run is not claimed.
 
-## Technologies Used
-
-- Java 17
-- JavaFX 17
-- Apache Maven
-- Visual Studio Code
-- Git and GitHub
-
-## Project Progress
-
-### Part A - Forward Kinematics
-
-- [x] Homogeneous transformation matrices
-- [x] Custom matrix multiplication
-- [x] Robot arm model
-- [x] JavaFX visualization
-- [x] Interactive arm length inputs
-- [x] Interactive joint angle inputs
-- [x] Joint and end-effector calculations
-- [x] Smooth motion animation
-- [x] Reverse Motion functionality
-- [x] Reset functionality
-- [x] Input validation
-- [x] Functional testing
-- [x] UML class diagram draft
-- [x] Part A report draft
-- [ ] Final documentation review
-
-### Part B - Inverse Kinematics
-
-- [x] Chromosome representation
-- [x] Genetic Algorithm implementation
-- [x] Euclidean distance fitness function
-- [x] Tournament selection
-- [x] Uniform crossover
-- [x] Decreasing perturbation mutation and angle normalization
-- [x] Elitism and random immigrants after stagnation
-- [x] Generation-by-generation output
-- [x] Console target coordinate input interface
-- [x] Three required targets, 10 seeds each, with FK-verified error below 0.01
-- [x] JavaFX Part B interface with an independent robot model
-- [x] Recorded-pose replay, convergence chart, generation table and CSV export
-- [ ] Convergence analysis
-- [ ] Part B report
-
-### Final Submission
-
-- [ ] Final UML class diagram
-- [ ] Complete assignment report
-- [ ] Output screenshots
-- [ ] Demo video
-- [ ] Source code submission
-
-## Project Structure
-
-```text
-KinematicsAssignment/
-├── src/main/java/com/robotics/
-│   ├── MainApp.java
-│   ├── MatrixUtils.java
-│   ├── RobotArm2D.java
-│   ├── ArmVisualizer.java
-│   ├── TestMatrix.java
-│   ├── TestRobot.java
-│   ├── Chromosome.java
-│   ├── GAConfig.java
-│   ├── GeneticAlgorithm.java
-│   ├── GenerationResult.java
-│   ├── GAResult.java
-│   ├── InverseKinematicsRunner.java
-│   ├── InverseKinematicsPane.java
-│   ├── IKRunRequest.java
-│   ├── IKSolverTask.java
-│   └── IKCsvExporter.java
-├── src/main/resources/com/robotics/robotics.css
-├── src/test/java/com/robotics/
-│   ├── GeneticAlgorithmChecks.java
-│   ├── GeneticAlgorithmDemo.java
-│   └── InverseKinematicsUiChecks.java
-├── docs/results/
-├── run-ga-tests.ps1
-├── run-ui-tests.ps1
-├── run-app.ps1
-├── .gitignore
-├── pom.xml
-└── README.md
-```
-
-## Class Responsibilities
-
-| Class | Responsibility |
-|---|---|
-| MainApp | GUI and animation control |
-| MatrixUtils | Transformation and matrix calculations |
-| RobotArm2D | Forward Kinematics calculations |
-| ArmVisualizer | Robotic arm visualization |
-| TestMatrix | Matrix calculation testing |
-| TestRobot | Robot model testing |
-| Chromosome | Immutable real-valued joint angles and normalization |
-| GAConfig | Validated parameters, mutation schedule and optional seed |
-| GeneticAlgorithm | JavaFX-independent GA, using RobotArm2D FK for every candidate |
-| GenerationResult | Best angles, FK position and error in one generation |
-| GAResult | Immutable complete history, termination status and actual seed |
-| InverseKinematicsRunner | Console target input and per-generation CSV output |
-| GeneticAlgorithmDemo | Automated multi-seed benchmark, full console demonstration and CSV/Markdown evidence |
-| InverseKinematicsPane | IK controls, displayed model, table, chart, replay and worker lifecycle |
-| IKRunRequest | Immutable run inputs and annular-workspace validation |
-| IKSolverTask | Background JavaFX Task and thread-safe generation queue |
-| IKCsvExporter | Full-precision atomic CSV export without JavaFX dependencies |
-
-## How to Run
-
-### Prerequisites
-
-- Java Development Kit 17
-- Apache Maven
-- Git
-
-### Verify Installation
-
-```bash
-java -version
-mvn -version
-```
-
-### Launch Application
-
-```bash
-mvn clean javafx:run
-```
-
-On Windows, the direct launcher also builds and starts the same application:
+Run these commands from the directory containing `pom.xml`:
 
 ```powershell
+java -version
+mvn -version
+mvn -B clean verify
 .\run-app.ps1
 ```
 
-It uses the JavaFX runtime matching `pom.xml` and does not require the separate
-`javafx-maven-plugin` to be cached. Like the test scripts, it supports `-Offline`
-and `-MavenLocalRepository`. In the restricted test environment, the original
-offline `javafx:run` goal could not resolve that uncached plugin; compilation,
-the direct JavaFX launch, and the integration checks worked using cached runtime
-dependencies. `pom.xml` and its original Maven launcher configuration are unchanged.
+The Windows launcher compiles and loads the matching JavaFX Windows JARs from the Maven repository. It accepts `-Offline` and `-MavenLocalRepository`, for example:
 
-## Part B - Genetic Inverse Kinematics
-
-The application opens with two tabs: **Forward Kinematics** and **Inverse
-Kinematics**. Sam's original FK inputs, calculations, smooth motion, reverse
-and reset logic are preserved. Both tabs share a restyled, scalable drawing view. The IK tab has its own displayed
-robot, so neither the GA worker nor replay can overwrite the FK pose.
-
-The GA engine remains independent of JavaFX. No external GA, kinematics or
-numerical IK solver is used. The console entry point and Java API still work.
-
-### Studio layout and theme
-
-The application uses an external JavaFX stylesheet at
-`src/main/resources/com/robotics/robotics.css`: dark navy/slate surfaces,
-cyan controls and link 1, amber link 2, a rose target and green convergence.
-The shared header, FK/IK tabs and status bar surround a configuration sidebar
-and Cartesian workspace. IK results and the convergence chart sit beside the
-plot; the sortable generation table spans the bottom of the workspace.
-
-At shorter window heights the configuration form and workspace scroll
-independently, keeping Run/Cancel/Reset visible. The canvas scales to its
-container; metric values and status messages provide tooltips for full text.
-Inputs identify workspace units or degrees and include parameter help. The
-three IK preset buttons load actual targets for a subsequent GA run.
-
-Real JavaFX Scene snapshots and layout assertions cover both tabs at window
-sizes 1280x720, 1366x768, 1440x900 and 1024x768. These checks include canvas
-resizing, horizontal containment, an accessible bottom history panel and a
-visible Run button. See [design review](docs/results/studio-design-review.md),
-[layout measurements](docs/results/ui-layout-results.csv) and
-[JavaFX test results](docs/results/ui-test-report.md).
-
-### Using the IK workspace
-
-1. Enter positive arm lengths and a finite target X/Y, or select an example target.
-2. Set population, generation limit, crossover and per-gene mutation rates.
-   The seed defaults to 42; leave it blank for a new seed, reported with the results.
-3. Press **Run GA**. The form is locked during the search; **Cancel** retains the
-   completed generations. **Reset** cancels and discards the run, clears the
-   results and restores all defaults.
-4. Inspect q1/q2, the computed end-effector coordinates, error, final generation,
-   measured search time, actual seed and convergence status. Unreachable targets,
-   invalid input, cancellation and generation exhaustion have distinct messages.
-5. Use **Replay**, **Pause/Resume**, the speed slider, generation scrubber or a
-   table row to inspect recorded best chromosomes. The arm steps directly between
-   actual recorded poses; it never interpolates invented intermediate solutions.
-6. Press **Export CSV** to save all generations with full-precision coordinates,
-   angles, errors, target, lengths, seed, status and search time.
-
-The Cartesian plot labels the base, elbow, end effector, both links and target.
-It shows both workspace boundaries when the arm lengths differ. No arm pose is
-shown before the GA has produced a chromosome. Editing the form after a run
-leaves that run's plot/results unchanged until another search is started.
-
-The chart includes a dashed 0.01 threshold. Every generation remains in the
-sortable TableView and CSV. For histories longer than 1,000 generations, the
-chart samples recorded points to bound rendering work, always including the
-final generation; the underlying results and replay are complete.
-
-UI population limits are 3-10,000 (fixed tournament 3 and elites 2), and the
-generation budget is 0-100,000. Probabilities must be in [0,1]. Zero generations
-evaluates the initial population only. Smaller windows provide scrolling rather
-than clipping the controls.
-
-The worker receives immutable inputs and owns its evaluation model. Immutable
-generation records reach the FX thread through a concurrent queue, drained in
-batches; chart work is bounded and Task progress updates are coalesced. All
-display-model changes happen on the FX thread. Cooperative cancellation returns
-partial history; reset/shutdown invalidate stale callbacks and stop pending
-work. CSV export also runs in the background and replaces the destination only
-after a complete write.
-
-### Console demonstration
-
-Compile, then run with `a1 a2 targetX targetY [seed]`:
-
-```bash
-mvn test-compile
-java -cp target/classes com.robotics.InverseKinematicsRunner 1 1 1 1 42
+```powershell
+.\run-app.ps1 -Offline -MavenLocalRepository "$env:USERPROFILE\.m2\repository"
 ```
 
-With no arguments, the runner prompts for those values on one line. Omit the
-seed for a random run; the actual seed is always printed so the run can be
-reproduced. Output contains generation number, q1/q2 in degrees, end-effector
-X/Y and Euclidean error for every generation, followed by an explicit status.
-Exit codes are 0 for convergence, 1 for a valid run that did not converge, and
-2 for invalid input. Redirect standard output to save the CSV generation log.
+Offline mode requires dependencies and build plugins already cached. The configured Maven launcher is also available as `mvn javafx:run`; its plugin must be downloadable or cached. The audited environment verified the direct launcher and real JavaFX Application lifecycle; it did not successfully execute an offline `javafx:run` with the initially uncached launcher plugin. The project is not packaged as a self-contained native installer or executable fat JAR.
 
-### Parameters and operators
+## Using the application
 
-| Parameter | Default |
-|---|---|
-| Population size | 200 |
-| Maximum generations after generation 0 | 2000 |
-| Uniform crossover probability per selected parent pair | 0.8 |
-| Mutation probability per gene | 0.2 |
-| Tournament size | 3, sampled with replacement |
-| Elite count | 2 |
-| Angle search interval | [-180, 180) degrees |
-| Convergence condition | Euclidean error strictly less than 0.01 units |
-| Gaussian mutation standard deviation | 20 degrees, decreasing to 0.05 degrees |
-| Diversity restoration | After 50 generations without improvement, insert 10% random immigrants |
+**Forward Kinematics:** enter positive link lengths and finite joint angles in degrees, then Calculate. Startup uses lengths 1/1 and angles 30/60; the endpoint is approximately (0.8660,1.5000). Animation uses 60 keyframes over 1.2 seconds. Reverse Motion restores the previous stored lengths and angles; it is one-level reversal. Reset stops animation and returns to lengths 1/1, angles 0/0.
 
-Initialization samples both genes independently and uniformly. Tournament
-selection minimizes Euclidean distance. Uniform crossover chooses each gene
-independently from either parent, producing one child per selected pair.
-Mutation perturbs each gene independently, then wraps it into the configured
-interval. Elites survive unchanged. Mutation magnitude decreases geometrically
-to its minimum by 75% of the generation limit. Immigrants never replace elites.
+**Inverse Kinematics:** enter lengths and target X/Y, or select one of the three presets: (1,1), (-0.8,1.2), (1.2,-0.6). Lengths, coordinates and error share the same arbitrary workspace unit. Set population, generation budget, crossover probability, per-gene mutation probability and seed, then Run GA. The GUI seed starts at 42; blank chooses a fresh seed that is displayed with the result.
 
-All candidate positions are calculated by `RobotArm2D.setAngles()` followed by
-the existing `forwardKinematics()` method. The GA uses its own model instance;
-passing an existing robot to `solve(robot, x, y)` snapshots its lengths without
-altering its pose.
+Cancel retains completed generations. Reset cancels and clears the run and restores defaults. Results distinguish convergence, generation exhaustion, cancellation, unreachable workspace and invalid input. A search runs on a background Task and never mutates either tab's display robot from the worker thread.
 
-Arm lengths must be positive and finite, their sum must be finite, and targets
-must have finite coordinates and lie within the annular workspace
-`abs(a1-a2) <= hypot(x,y) <= a1+a2`. Eight floating-point ULPs are allowed for
-boundary roundoff; the target itself is never changed and the convergence test
-remains strict. Custom angle intervals may span up to 360 degrees. For narrower
-intervals the annular check is necessary but cannot guarantee a solution within
-the restricted angles; such runs may return `MAX_GENERATIONS`.
+Replay, Pause/Resume, speed control, the generation scrubber and table selection show actual recorded best chromosomes. IK poses are not interpolated into invented solutions. Final metric cards remain the final result during replay. All generations remain in the table and CSV; for long histories the chart samples actual points and always includes the final record. Its dashed line is 0.01, and success requires error strictly below it.
 
-### Java API
+Export CSV writes full-precision generation results with lengths, target, configuration, actual seed, status and elapsed search time. The native file chooser is a manual interaction; programmatic export is covered by integration tests.
+
+## Console and Java API
+
+Compile, then run `a1 a2 targetX targetY [seed]`:
+
+```powershell
+mvn -B test-compile
+java -cp target/classes com.robotics.service.InverseKinematicsRunner 1 1 1 1 42
+java -cp target/classes com.robotics.service.InverseKinematicsRunner 1 1 -0.8 1.2 42
+java -cp target/classes com.robotics.service.InverseKinematicsRunner 1 1 1.2 -0.6 42
+```
+
+With no arguments, the runner prompts for values on one line. Without a seed it chooses and reports a new one. It prints every generation's angles, FK endpoint and Euclidean error, then the explicit final status. Exit codes: 0 convergence, 1 valid run without convergence, 2 invalid/unreachable input. The engine and console need no JavaFX UI to run.
 
 ```java
-GAConfig config = new GAConfig(
-        200, 2000, 0.8, 0.2, 3, 2, -180, 180, 0.01, 42L);
+import com.robotics.ga.GAConfig;
+import com.robotics.ga.GAResult;
+import com.robotics.ga.GeneticAlgorithm;
+
+GAConfig config = GAConfig.defaults().withSeed(42L);
 GAResult result = new GeneticAlgorithm(config).solve(1, 1, 1, 1);
-GenerationResult best = result.best();
 System.out.println(result.status());
-System.out.println(best);
+System.out.println(result.best());
 ```
 
-`GAConfig.defaults().withSeed(42L)` uses the same defaults. A null seed requests
-a fresh seed. The full configuration constructor additionally accepts initial
-and final mutation magnitudes. Target-error settings must be positive and no
-greater than 0.01.
+Default engine settings are population 200, maximum generations 2000, crossover 0.8, mutation 0.2 per gene, tournament size 3, elite count 2, angles [-180,180) degrees and strict error <0.01. Gaussian mutation standard deviation cools from 20 to 0.05 degrees by 75% of the budget. After 50 generations without improvement, 10% random immigrants are added without replacing elites. The engine default seed is null; the GUI supplies 42 unless edited.
 
-`result.history()` is immutable and includes generation 0 plus every evaluated
-generation up to convergence, cancellation or the limit. `result.converged()`
-is true only for `CONVERGED`; other statuses are `MAX_GENERATIONS` and
-`CANCELLED`. `best()` returns the final best candidate, retained through elitism.
-An overload accepts a generation listener and cancellation supplier; callbacks
-run on the caller's thread. Thread interruption also requests cancellation.
+Generation 0 evaluates the initial population. A limit of 2000 permits 2001 history records, and a zero budget can succeed only if the initial population already meets tolerance. `GAResult.history()` is immutable; statuses are `CONVERGED`, `MAX_GENERATIONS` and `CANCELLED`. The full constructor and callback/cancellation overload are documented in [the GA chapter](docs/GENETIC_ALGORITHM.md).
 
-### Automated checks
+Lengths must be finite, positive and have a finite sum. The target must be finite and lie in `abs(a1-a2) <= hypot(x,y) <= a1+a2`, allowing eight ULPs for boundary roundoff. Reachability does not guarantee stochastic convergence. Raw `RobotArm2D` setters remain simple mutable model operations; GUI and GA entry points provide validation.
 
-Run the full benchmark from the Maven project directory on Windows:
+## Build and automated checks
+
+The test suites use runnable `main` methods rather than JUnit. **Maven compilation/verify does not execute their assertions through Surefire.** Run the explicit checks:
+
+Surefire excludes the assertion-free `TestMatrix` and `TestRobot` console examples from JUnit discovery; `GeneticAlgorithmDemo` executes them explicitly as part of the GA script.
 
 ```powershell
-.\run-ga-tests.ps1
+mvn -B clean verify
+.\run-ga-tests.ps1 -ResultsDirectory docs/results/new-run/benchmark
+java -Xmx512m -cp "target/test-classes;target/classes" com.robotics.service.AssignmentAuditChecks docs/results/new-run/audit
+.\run-ui-tests.ps1 -ResultsDirectory docs/results/new-run/ui
 ```
 
-This compiles with Maven and executes the dependency-free automated checks and
-console demonstration. Optional script arguments are `-ResultsDirectory`,
-`-Offline`, and `-MavenLocalRepository`. No changes to `pom.xml` are needed.
-
-The equivalent direct commands are:
+Both test scripts accept `-Offline` and `-MavenLocalRepository`. Choose a new results directory to preserve the recorded audit evidence. The GA script executes `GeneticAlgorithmDemo`, which also invokes the original `TestMatrix`/`TestRobot` console examples and the `GeneticAlgorithmChecks` regression suite. Equivalent direct commands are:
 
 ```powershell
-mvn test-compile
-java -Xmx512m -cp "target/test-classes;target/classes" com.robotics.GeneticAlgorithmDemo docs/results
+java -Xmx512m -cp "target/test-classes;target/classes" com.robotics.ga.GeneticAlgorithmDemo docs/results/new-run/benchmark
+java -cp "target/test-classes;target/classes" com.robotics.ga.GeneticAlgorithmChecks
+java -cp "target/test-classes;target/classes" com.robotics.kinematics.TestMatrix
+java -cp "target/test-classes;target/classes" com.robotics.kinematics.TestRobot
 ```
 
-On macOS/Linux, use `:` instead of `;` in the classpath. Maven Surefire does not
-automatically execute these main-based checks; use the script or explicit Java
-command. Any failed check produces a nonzero exit after saving the report.
+On Linux/macOS, use `:` in Java classpaths; the supplied PowerShell JavaFX launch/test scripts select Windows runtime JARs. A graphical desktop is needed for `run-ui-tests.ps1`. These tests exercise real JavaFX controls, Tasks, timelines, replay, cancellation, table/chart consistency, CSV export and four laptop window sizes; the script also starts a separate real Application lifecycle smoke test. It does not perform OS mouse/keyboard or native file-dialog automation.
 
-The demonstration prints target, seed, generation, best angles, FK endpoint and
-error for every generation, followed by each run's final status. It runs each
-required target once for every seed from 0 through 9, with no discarded attempts
-or retries. A separate `RobotArm2D` recomputes every recorded pose and error.
+## Recorded results
 
-Measured results with unchanged defaults and `a1=a2=1`:
+The 29-30 December 2026 audit measured 100 seeds (0-99) once per required target, with lengths 1/1 and unchanged defaults. All 300 required runs converged with independently FK-verified error strictly below 0.01. The older 10-seed benchmark is a subset of those seed ranges, not 30 additional distinct cases.
 
-| Target | Success rate | Final error range | Final generation range |
+| Target | Successes | Final error range | Final generation range |
 |---|---|---|---|
-| (1.0, 1.0) | 10/10 (100%) | 0.0030580167 - 0.0099399087 | 5 - 39 |
-| (-0.8, 1.2) | 10/10 (100%) | 0.0018523313 - 0.0095062388 | 4 - 24 |
-| (1.2, -0.6) | 10/10 (100%) | 0.0010755142 - 0.0076326326 | 3 - 15 |
+| (1.0,1.0) | 100/100 | 0.001449370145 - 0.009988090461 | 0-45 |
+| (-0.8,1.2) | 100/100 | 0.000183524872 - 0.009917690916 | 3-31 |
+| (1.2,-0.6) | 100/100 | 0.000641900514 - 0.009917417937 | 0-26 |
 
-These are observed rates for the tested seeds, not guarantees for every seed.
-No GA tuning was required. Full-precision results, per-seed errors and generation
-counts are in the generated [test report](docs/results/test-report.md).
+These rates describe the tested seeds, not a guarantee for all reachable targets. Twenty further unequal-link targets passed. Boundary targets, unreachable outer/inner targets, invalid input, generation-limit failure, elitism, normalization, immutable history and cancellation also have actual checks.
 
-The benchmark also checks outer/inner workspace boundaries, unequal lengths,
-the folded origin, unreachable target `(2.5,0)`, an unreachable inner-workspace
-target, invalid inputs, floating-point boundary tolerance and deliberate
-generation exhaustion. It runs both original Part A console tests, explicit
-matrix assertions, and the existing GA/FK regression suite. Assertions cover
-strict error thresholds, elitism under disruptive mutation, monotonic best
-fitness, normalization, mutation cooling, reproducibility, immutable history
-and cancellation.
+Recorded suites passed: 4,154 GA/FK regression assertions; 2,728 benchmark assertions; 58,514 extended audit assertions; 957 JavaFX integration assertions; and three Application startup/shutdown assertions. Original Part A console examples also ran; those two mains print results and contain no assertions. The initial interrupted-export defect and its before-fix failure log remain documented honestly.
 
-Generated evidence is stored under the Maven project's `docs/results`:
+- [Full technical documentation](docs/README.md)
+- [Results, convergence analysis and test scope](docs/RESULTS_AND_CONVERGENCE.md)
+- [Final angles, endpoint, error and generation table](docs/generated/RESULTS.md)
+- [All 320 extended runs](docs/results/audit/extended-runs.csv) and [4,270 actual generation rows](docs/results/audit/extended-generations.csv)
+- [JavaFX report and actual screenshot links](docs/results/audit/ui/ui-test-report.md)
+- [Requirement-by-requirement audit](docs/ASSIGNMENT_COMPLIANCE.md)
 
-- `runs.csv`: every benchmark attempt and final FK-verified result.
-- `generations.csv`: all generation histories with independent FK values.
-- `required-summary.csv`: measured success rates and statistics.
-- `checks.csv` and `configuration.csv`: assertion outcomes and environment/parameters.
-- `console-demo.txt`: complete demonstration output.
-- `part-a-testmatrix.txt`, `part-a-testrobot.txt`, `ga-checks.txt`: original/regression output.
-- `test-report.md`: concise generated report, including any failures.
+## Project structure
 
-The older regression suite can also be run independently:
-
-```powershell
-java -cp "target/test-classes;target/classes" com.robotics.GeneticAlgorithmChecks
+```text
+Robot-Arm-Kinemmatics/
+  pom.xml
+  README.md
+  run-app.ps1
+  run-ga-tests.ps1
+  run-ui-tests.ps1
+  src/main/java/com/robotics/
+    app/
+      MainApp.java                 Application shell and FK tab
+    kinematics/
+      MatrixUtils.java             Custom homogeneous matrices and multiplication
+      RobotArm2D.java              Shared FK model
+    ga/
+      Chromosome.java              Immutable degree genes and normalization
+      GAConfig.java                Validated parameters and mutation schedule
+      GeneticAlgorithm.java        JavaFX-independent genetic IK engine
+      GenerationResult.java        One generation's best actual candidate
+      GAResult.java                Complete immutable history and explicit status
+    ui/
+      ArmVisualizer.java           Cartesian Canvas rendering
+      InverseKinematicsPane.java    IK form, plot, table, chart, replay and lifecycle
+    service/
+      IKRunRequest.java            Immutable run inputs and workspace predicate
+      IKSolverTask.java             Background search and concurrent result queue
+      InverseKinematicsRunner.java  Console entry point
+    util/
+      IKCsvExporter.java            Interruptible full-precision CSV writing
+  src/main/resources/com/robotics/robotics.css
+  src/test/java/com/robotics/
+    kinematics/
+      TestMatrix.java              Original matrix console example
+      TestRobot.java               Original robot console example
+    ga/
+      GeneticAlgorithmChecks.java
+      GeneticAlgorithmDemo.java
+    service/
+      AssignmentAuditChecks.java
+    ui/
+      InverseKinematicsUiChecks.java
+  docs/
+    README.md                      Documentation index
+    ARCHITECTURE.md
+    FORWARD_KINEMATICS.md
+    GENETIC_ALGORITHM.md
+    RESULTS_AND_CONVERGENCE.md
+    SCREENSHOTS_AND_DEMO.md
+    ASSIGNMENT_COMPLIANCE.md
+    diagrams/                      Editable PlantUML and rendered SVG
+    generated/                     Derived measured tables, plots and manifests
+    results/audit/                 Original Java test evidence and actual captures
+    tools/                         Documentation extraction/generation/verification
 ```
 
-### JavaFX integration checks
+Production contains 14 Java files; all six test/support classes live under `src/test/java`. The application entry point is `com.robotics.app.MainApp`. GA operator checks share `com.robotics.ga` so `crossover` and `mutate` remain package-private. The shared stylesheet stays at `/com/robotics/robotics.css` and is loaded with an absolute classpath lookup.
 
-On Windows, with a desktop available:
+The [31 December package-refactor report](docs/results/package-refactor-2026-12-31/refactor-report.md) records file moves, reference updates and fresh verification separately from the historical audit above.
 
-```powershell
-.\run-ui-tests.ps1
-```
+The supplied assignment PDF is in the workspace's parent `docs` directory, outside this Maven repository; the compliance audit records its location and extracted evidence. Technical documentation, UML, measured results and a demo storyboard are now available. Final assignment formatting, team review, recording the demo and university submission still require completion; no video or external submission is claimed.
 
-The script accepts the same `-ResultsDirectory`, `-Offline` and
-`-MavenLocalRepository` arguments. It compiles the project, locates the Windows
-JavaFX runtime matching `pom.xml`, and runs real MainApp/Task/timeline checks.
-It tests both tabs, FK calculate/reverse/reset, successful and exhausted runs,
-invalid/unreachable inputs, cancellation, reset/worker races, CSV export,
-recorded-pose replay, sorting, scrubbing, generated seeds, all three presets,
-parameter tooltips and four laptop window sizes.
-A 2,001-generation run verifies complete table history and chart sampling.
-
-Actual results are saved in [ui-test-report.md](docs/results/ui-test-report.md),
-with [IK](docs/results/ik-workspace.png) and [FK](docs/results/fk-workspace.png)
-screenshots and an exported CSV fixture. Compilation targets Java 17 and uses
-JavaFX 17.0.8; these checks ran on the available JDK 23.0.1. A separate process
-checks the actual MainApp.main/Application.launch startup, stylesheet loading
-and normal Application.stop shutdown; its result is in `launch-smoke.txt`.
-
-## Part A Test Results
-
-Both arm lengths are set to 1 unit.
-
-| q1 | q2 | End-effector X | End-effector Y | Result |
-|---|---|---|---|---|
-| 30 | 60 | 0.8660 | 1.5000 | Pass |
-| 90 | 0 | 0.0000 | 2.0000 | Pass |
-| 0 | 90 | 1.0000 | 1.0000 | Pass |
-| 0 | 0 | 2.0000 | 0.0000 | Pass |
-
-Additional successful tests include reverse motion,
-animation cancellation, reset and invalid input handling.
-
-## Assignment Compliance
-
-All Forward Kinematics calculations are implemented
-manually using Java.
-
-JavaFX is used for graphical visualization, animation
-and user interaction.
-
-No built-in robotics kinematics or inverse kinematics
-solvers are used in the reviewed Part A implementation.
-
-## Team Members
-SAMINI - ABINASH - KARTHIK - HE YUKE
-
-## Current Status
-
-Part A programming is completed and tested.
-
-Part B's GA engine, JavaFX interface, console runner and automated checks are implemented.
-Screenshots and generated test reports are available under docs/results.
-The final assignment report, updated UML and submission demo video remain pending.
+Team: SAMINI - ABINASH - KARTHIK - HE YUKE.
